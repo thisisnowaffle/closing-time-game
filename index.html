@@ -1,0 +1,3847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《闭馆前的最后一局》——期末周、图书馆、两个女生和一台会说话的饮水机。一款轻松向的安科文字冒险游戏。">
+  <title>闭馆前的最后一局 · 安科文字游戏</title>
+  <style>
+/* ============================================================
+   《闭馆前的最后一局》页面样式
+   ============================================================ */
+
+:root {
+  --bg-0: #0e191e;
+  --bg-1: #16262d;
+  --bg-2: #1d3138;
+  --paper: #fbf6ea;
+  --paper-deep: #f3ecdc;
+  --ink: #2c2924;
+  --ink-soft: #756c5e;
+  --line: rgba(44, 41, 36, 0.14);
+  --rose: #c65f6d;
+  --rose-deep: #a84353;
+  --teal: #2f7f75;
+  --teal-deep: #256a61;
+  --teal-soft: #e6f4f0;
+  --amber: #d28e37;
+  --amber-soft: #fff3dc;
+  --text-light: #f2ebdd;
+  --text-muted: #a7b5b7;
+  --sidebar-card: rgba(255, 255, 255, 0.055);
+  --sidebar-line: rgba(255, 255, 255, 0.11);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0;
+  color: var(--text-light);
+  font-family: var(--sans);
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 16% -4%, rgba(214, 166, 98, 0.17), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(86, 160, 150, 0.13), transparent 40%),
+    linear-gradient(155deg, #0f1a20 0%, #16272e 52%, #0f1a1f 100%);
+  background-attachment: fixed;
+}
+
+button { font-family: inherit; }
+
+.app {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 44px;
+}
+
+/* ---------- 顶部 ---------- */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.brand-kicker {
+  color: #d8c9ae;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.2vw, 44px);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: #f7f0e2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+}
+
+.brand-sub {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: flex-end;
+  padding-bottom: 3px;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ghost-btn:active { transform: translateY(1px); }
+
+.ghost-btn:focus-visible {
+  outline: 2px solid #f0d9a7;
+  outline-offset: 2px;
+}
+
+#endingCount {
+  color: #f0d9a7;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ---------- 两栏布局 ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- 主舞台（纸页） ---------- */
+
+.stage {
+  position: relative;
+  min-height: 560px;
+  padding: 30px 34px 34px;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(120, 100, 70, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rose), var(--amber), var(--teal));
+  opacity: 0.88;
+}
+
+.scene-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+
+.scene-meta::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  flex: 0 0 auto;
+}
+
+.scene-title {
+  margin: 6px 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: #2b2823;
+}
+
+.scene-text { margin-top: 2px; }
+
+.scene-text p {
+  margin: 0 0 1.05em;
+  font-size: 16.2px;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: #34302a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: fadeUp 0.34s ease both;
+}
+
+.scene-text p:nth-child(2) { animation-delay: 0.035s; }
+.scene-text p:nth-child(3) { animation-delay: 0.07s; }
+.scene-text p:nth-child(4) { animation-delay: 0.105s; }
+.scene-text p:nth-child(5) { animation-delay: 0.14s; }
+.scene-text p:nth-child(n + 6) { animation-delay: 0.17s; }
+
+.scene-text p:last-child { margin-bottom: 0; }
+
+/* ---------- 骰点结果 ---------- */
+
+.dice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  background: #fdf3e2;
+  border: 1px solid rgba(210, 142, 55, 0.42);
+  border-left: 5px solid var(--amber);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(120, 80, 20, 0.08);
+  animation: popIn 0.36s ease both;
+}
+
+.dice-banner.success {
+  background: #eef8f4;
+  border-color: rgba(47, 127, 117, 0.35);
+  border-left-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(20, 90, 80, 0.08);
+}
+
+.dice-banner.fail {
+  background: #fdf0f1;
+  border-color: rgba(198, 95, 109, 0.38);
+  border-left-color: var(--rose);
+  box-shadow: 0 6px 16px rgba(150, 50, 65, 0.08);
+}
+
+.dice-banner.crit-success {
+  background: #fff5d9;
+  border-color: rgba(210, 142, 55, 0.7);
+  border-left-color: #c48a22;
+  box-shadow: 0 0 24px rgba(210, 142, 55, 0.16);
+}
+
+.dice-banner.crit-fail {
+  background: #f4eef8;
+  border-color: rgba(125, 90, 156, 0.5);
+  border-left-color: #7d5a9c;
+  box-shadow: 0 0 24px rgba(125, 90, 156, 0.12);
+}
+
+.die {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #fffdf8;
+  border: 2px solid rgba(44, 41, 36, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+  color: #5a4323;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.dice-banner.success .die { color: var(--teal-deep); }
+.dice-banner.fail .die { color: var(--rose-deep); }
+.dice-banner.crit-success .die { color: #9a6b1a; }
+.dice-banner.crit-fail .die { color: #6f4b8e; }
+
+.dice-info {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7b6446;
+}
+
+.dice-banner.success .dice-info { color: #466c66; }
+.dice-banner.fail .dice-info { color: #85545c; }
+.dice-banner.crit-success .dice-info { color: #7e5b20; }
+.dice-banner.crit-fail .dice-info { color: #66517b; }
+
+.dice-formula { font-size: 12.5px; font-weight: 700; color: inherit; }
+.dice-formula span { margin-left: 5px; font-weight: 500; opacity: 0.86; }
+.dice-line { margin-top: 2px; font-size: 11.5px; opacity: 0.9; }
+.dice-line b { font-family: var(--mono); font-size: 12.5px; }
+
+.dice-outcome {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.dice-banner.success .dice-outcome { color: #1d6b60; background: rgba(47, 127, 117, 0.14); }
+.dice-banner.fail .dice-outcome { color: #9e3748; background: rgba(198, 95, 109, 0.14); }
+.dice-banner.crit-success .dice-outcome { color: #8f6114; background: rgba(210, 142, 55, 0.2); }
+.dice-banner.crit-fail .dice-outcome { color: #62407f; background: rgba(125, 90, 156, 0.16); }
+
+/* ---------- 数值变化提示 ---------- */
+
+.flash-box {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: rgba(47, 127, 117, 0.07);
+  border: 1px dashed rgba(47, 127, 117, 0.32);
+  border-radius: 10px;
+  color: #3f5c57;
+  font-size: 12.5px;
+  line-height: 1.7;
+  animation: fadeUp 0.3s ease both;
+}
+
+.flash-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+
+/* ---------- 选项 ---------- */
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.choice {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.choice:hover:not(.locked) {
+  background: #ffffff;
+  border-color: rgba(47, 127, 117, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(44, 41, 36, 0.09);
+}
+
+.choice:active:not(.locked) { transform: translateY(0); }
+
+.choice:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.choice-arrow {
+  flex: 0 0 auto;
+  color: var(--teal);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.choice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.choice-tag {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: #8a5b1f;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.choice.locked {
+  cursor: not-allowed;
+  color: #857b6b;
+  background: #f4f0e6;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.choice.locked .choice-arrow { opacity: 0.72; }
+
+.choice-lock {
+  color: #9b6b4f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ---------- 两格时间 ---------- */
+
+.alloc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.alloc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 14px 13px;
+  text-align: left;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.alloc-card:hover {
+  border-color: rgba(47, 127, 117, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(44, 41, 36, 0.08);
+}
+
+.alloc-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.alloc-card.selected {
+  background: #f2fbf8;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(47, 127, 117, 0.12);
+}
+
+.alloc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 24px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.alloc-emoji { font-size: 21px; line-height: 1; }
+
+.alloc-desc {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.alloc-effect {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.alloc-check {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(44, 41, 36, 0.24);
+  border-radius: 50%;
+  background: #fff;
+  color: transparent;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.alloc-card.selected .alloc-check {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.alloc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.alloc-counter {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--teal);
+  border: 1px solid var(--teal);
+}
+
+.btn-primary:hover:not(:disabled) { background: var(--teal-deep); border-color: var(--teal-deep); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.38; cursor: not-allowed; }
+
+.btn-secondary {
+  color: var(--teal-deep);
+  background: #fffdf8;
+  border: 1px solid rgba(47, 127, 117, 0.35);
+}
+
+.btn-secondary:hover { background: var(--teal-soft); }
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- 结局 ---------- */
+
+.ending-head {
+  text-align: center;
+  padding: 2px 0 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.ending-stamp {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  color: var(--rose-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ending-icon {
+  margin-top: 10px;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.ending-kicker {
+  margin-top: 2px;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ending-name {
+  margin: 5px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.ending-note {
+  margin: 10px auto 0;
+  max-width: 460px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+/* ---------- 侧边栏 ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.side-card {
+  padding: 16px 16px 15px;
+  color: var(--text-light);
+  background: var(--sidebar-card);
+  border: 1px solid var(--sidebar-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.side-card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #d8c9ae;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.meter { margin-bottom: 14px; }
+.meter:last-child { margin-bottom: 0; }
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.meter-name { font-weight: 600; color: #f2ebdd; }
+.meter-value { color: #f0d9a7; font-family: var(--mono); font-size: 13px; }
+
+.bar {
+  position: relative;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.bar-fill.study { background: linear-gradient(90deg, #3d9c90, #7ad8cb); }
+.bar-fill.happy { background: linear-gradient(90deg, #d98a4d, #f2c17c); }
+
+.bar-tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.78);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.meter-note {
+  margin-top: 5px;
+  color: #91a4a5;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.attr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.attr-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  color: #cbd7d7;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.attr-box b {
+  color: #f2ebdd;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.rel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rel-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.rel-name {
+  overflow: hidden;
+  color: #dbe4e3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rel-bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rel-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.rel-fill.rin { background: linear-gradient(90deg, #5f8fd6, #a9c7f3); }
+.rel-fill.momo { background: linear-gradient(90deg, #d77f9b, #f3b4c6); }
+.rel-fill.dispenser { background: linear-gradient(90deg, #4faaa8, #9fe0dd); }
+
+.rel-value {
+  color: #f0d9a7;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.item-emoji { font-size: 18px; line-height: 1.25; }
+
+.item-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #eae2d4;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.item-bonus {
+  padding: 1px 6px;
+  color: #f0c987;
+  border: 1px solid rgba(240, 201, 135, 0.35);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.item-desc {
+  margin-top: 1px;
+  color: #93a7a8;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.empty-note {
+  color: #8ea1a2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dice-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.dice-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #bfcccc;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.dice-entry .day { flex: 0 0 auto; color: #8fa3a5; }
+
+.dice-entry .detail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dice-entry .out {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.out.outcome-success { color: #8ee3c8; }
+.out.outcome-fail { color: #f1a7b2; }
+.out.outcome-crit-success { color: #f4cf86; }
+.out.outcome-crit-fail { color: #c9a6e0; }
+
+.side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.side-restart { justify-content: center; }
+
+.side-btn { width: 100%; justify-content: center; }
+
+.auto-save-note {
+  color: #849899;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---------- 页脚 ---------- */
+
+.app-footer {
+  margin-top: 24px;
+  color: #73878a;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ---------- 弹窗 ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 12, 15, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal.hidden { display: none; }
+
+.modal-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(120, 100, 70, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  color: var(--ink);
+  background: rgba(44, 41, 36, 0.08);
+  border: none;
+  border-radius: 50%;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.icon-btn:hover { background: rgba(44, 41, 36, 0.14); }
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.modal-body {
+  color: #413b33;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.modal-body p { margin: 0 0 0.9em; }
+
+.howto h4 {
+  margin: 18px 0 6px;
+  color: var(--teal-deep);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.howto h4:first-child { margin-top: 0; }
+
+.howto ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.howto li { margin-bottom: 4px; }
+
+.howto .kw {
+  padding: 1px 5px;
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ending-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ending-item {
+  padding: 12px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.ending-item.unlocked { border-color: rgba(47, 127, 117, 0.35); }
+.ending-item.locked { background: #f2eee4; }
+
+.ending-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2c2924;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ending-item.locked .ending-item-top { color: #8a8070; }
+
+.ending-item-icon { font-size: 22px; line-height: 1.2; }
+
+.ending-item-kicker {
+  margin-top: 6px;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ending-item-desc {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ending-item.locked .ending-item-kicker { color: #9a8d79; }
+
+.epilogue-text p {
+  margin: 0 0 1em;
+  white-space: pre-wrap;
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.97) translateY(3px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .app-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .header-actions { width: 100%; justify-content: flex-start; padding-bottom: 0; }
+}
+
+@media (max-width: 660px) {
+  .app { padding: 20px 12px 32px; }
+  .stage { min-height: auto; padding: 24px 18px 26px; border-radius: 16px; }
+  .alloc-grid { grid-template-columns: 1fr; }
+  .choice { padding: 12px 13px; font-size: 15px; }
+  .ending-grid { grid-template-columns: 1fr; }
+  .modal-card { padding: 18px 16px 20px; }
+  .header-actions .ghost-btn { padding: 7px 11px; font-size: 12px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-kicker">安科文字冒险 · 轻度微恐 · 轻百合</div>
+        <h1>闭馆前的最后一局</h1>
+        <p class="brand-sub">期末周，图书馆，还有两个女生和一台会说话的饮水机。</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-howto" class="ghost-btn" type="button">玩法说明</button>
+        <button id="btn-endings" class="ghost-btn" type="button">结局收集 <span id="endingCount">0/7</span></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="stage" class="stage" aria-live="polite"></section>
+
+      <aside class="sidebar" aria-label="状态栏">
+        <div id="sidebarContent"></div>
+        <div class="side-actions">
+          <button id="btn-restart" class="ghost-btn side-restart" type="button">重新开始</button>
+          <span class="auto-save-note">进度会自动保存在本机</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">纯属虚构的期末周。所有饮水机均未受到伤害。</footer>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <noscript>这个游戏需要开启 JavaScript 才能运行。</noscript>
+
+  <!-- 数据：先加载全局数据，再加载每天的场景和结局 -->
+  <script>
+'use strict';
+
+// ============================================================
+// 《闭馆前的最后一局》—— 全局数据与可调参数
+// 想改数值、道具、结局名，改这个文件最方便
+// ============================================================
+
+// 关卡判定里用到的关键数值
+const LIMITS = {
+  // 期末考试及格线：学力达到这个值才不会挂科
+  passStudy: 40,
+  // 真结局需要的学力 / 快乐值
+  trueStudy: 55,
+  trueHappy: 50,
+  // 单人结局需要的好感
+  routeAff: 35,
+  // 真结局需要的两位女主好感
+  trueAff: 40,
+  // 彩蛋结局需要的饮水机好感
+  dispenserAff: 30,
+};
+
+// 道具：bonus 表示带着它做对应属性判定时自动加值
+const ITEMS = {
+  milkTeaCoupon: {
+    name: '半价奶茶券',
+    emoji: '🧋',
+    desc: '桃学妹塞给我的。下次请她喝奶茶时，也许能派上用场。',
+    bonus: { attr: 'social', value: 8 },
+  },
+  headphones: {
+    name: '降噪耳机',
+    emoji: '🎧',
+    desc: '凛学姐借给我的。戴上之后，图书馆的怪声好像也没那么可怕了。',
+    bonus: { attr: 'courage', value: 10 },
+  },
+  candy: {
+    name: '橘子糖',
+    emoji: '🍬',
+    desc: '不知道谁放在我桌上的。紧张的时候吃一颗，甜味能压惊。',
+    bonus: { attr: 'courage', value: 5 },
+  },
+  bookmark: {
+    name: '旧猫猫书签',
+    emoji: '🔖',
+    desc: '小时候和凛一人一半的书签。现在两半终于拼在一起了。',
+    bonus: null,
+  },
+  fiveFloorTicket: {
+    name: '五楼休馆纪念券',
+    emoji: '🎫',
+    desc: '五楼那位学姐给的纪念品。凭此券可在梦里免费自习（不保证有网）。',
+    bonus: null,
+  },
+};
+
+// 结局图鉴（收藏用）
+const ENDINGS = {
+  normal: {
+    name: '及格万岁',
+    kicker: '普通结局',
+    icon: '📚',
+    hint: '撑过期末考，把心意先放一放。',
+    desc: '低空飘过，下学期一定。',
+  },
+  rin: {
+    name: '迟到了很多年的青梅',
+    kicker: '九条凛线',
+    icon: '🎧',
+    hint: '和凛学姐解开童年的书签，并在最后选择她。',
+    desc: '原来不是天降，是迟到了很多年的青梅。',
+  },
+  momo: {
+    name: '学妹的偶遇从不偶然',
+    kicker: '叶月桃线',
+    icon: '🍑',
+    hint: '回应桃学妹的心意，并在最后选择她。',
+    desc: '偶遇是假的，喜欢是真的。',
+  },
+  true: {
+    name: '那就三个人一起吧',
+    kicker: '真结局',
+    icon: '✨',
+    hint: '让三个人都成为彼此重要的人，并让学力与快乐保持平衡。',
+    desc: '期末周限定，但续座了。',
+  },
+  bad: {
+    name: '补考见',
+    kicker: '坏结局',
+    icon: '📝',
+    hint: '学力不足时，期末考试会给你答案。',
+    desc: '下学期图书馆见。',
+  },
+  easter: {
+    name: '本机的好感度',
+    kicker: '彩蛋结局',
+    icon: '💧',
+    hint: '多和饮水机聊天，最后问问它的意见。',
+    desc: '本机只是台饮水机，但本机记得你。',
+  },
+  side_epilogue: {
+    name: '五楼休馆日',
+    kicker: '支线后日谈',
+    icon: '🚪',
+    hint: '调查周三晚电梯里多出来的楼层。',
+    desc: '那个“5”再也没亮起来过。',
+  },
+};
+
+// 五楼支线完成后可以读到的小后日谈
+const SIDE_EPILOGUE = {
+  title: '五楼休馆日',
+  text: [
+    '五楼事件过去后的第一个周末，图书馆四楼的饮水机收到了一张没有寄件人地址的明信片。',
+    '正面是海边，背面只有一行字：',
+    '“这里没有卷子，只有很蓝的海。我终于学会休息了。替我跟那三个孩子问好。还有，谢谢你们帮我按了交卷。”',
+    '饮水机把明信片在出水口前举了一会儿，然后“咕嘟”了一声：“本机收下了。”',
+    '那天下午，我和桃、凛在四楼靠窗第三张桌子边坐了一整个下午。没有人提期末考，也没有人提五楼。后来电梯维修，工人说五楼的按钮线路早就断了，从来就没通过电。',
+    '“那我们是坐什么上去的？”桃问。',
+    '“大概是期末周的魔法吧。”凛说。',
+    '我低头看着手机，把“五楼没有自习室”打进了备忘录，后面加了一个问号。',
+    '——至少，那个“5”再也没亮起来过。',
+  ],
+};
+
+// 新开一局时的初始状态
+const START_STATE = {
+  study: 15,
+  happy: 30,
+  attrs: {
+    stamina: 30, // 体力
+    brain: 30,   // 脑洞
+    social: 25,  // 社交
+    courage: 12, // 胆量（主角是胆小鬼，所以最低）
+  },
+  aff: {
+    rin: 15,       // 九条凛
+    momo: 20,      // 叶月桃
+    dispenser: 5,  // 饮水机
+  },
+  items: [],
+  flags: [],
+  diceLog: [],
+  flash: [],
+  lastRoll: null,
+};
+
+// 每天都会出现的“两格时间”选项
+const ALLOC_OPTIONS = [
+  {
+    id: 'study',
+    emoji: '📖',
+    label: '复习',
+    desc: '翻开笔记，和期末重点正面决斗。',
+    effectText: '学力 +9',
+    effect: { study: 9 },
+    result: '我把手机反扣在桌上，硬着头皮啃了两页重点。至少这两页是真的看进去了。（学力 +9）',
+  },
+  {
+    id: 'play',
+    emoji: '🎮',
+    label: '玩手机',
+    desc: '《勇者再抽一张卡》，再来一局。',
+    effectText: '快乐值 +9',
+    effect: { happy: 9 },
+    result: '我告诉自己只玩一局。一局之后，我又开了一局。……这件事我暂时不想细想。（快乐值 +9）',
+  },
+  {
+    id: 'rin',
+    emoji: '🎧',
+    label: '找凛学姐',
+    desc: '凑过去看她打游戏，顺便蹭一点勇气。',
+    effectText: '凛好感 +8 · 快乐值 +2',
+    effect: { aff: { rin: 8 }, happy: 2 },
+    result: '我挪到凛学姐旁边，看她打游戏。她没说什么，但把屏幕往我这边偏了一点。（凛好感 +8，快乐值 +2）',
+  },
+  {
+    id: 'momo',
+    emoji: '🍑',
+    label: '找桃学妹',
+    desc: '听她讲笔记，或者听她讲我。',
+    effectText: '桃好感 +8 · 快乐值 +2',
+    effect: { aff: { momo: 8 }, happy: 2 },
+    result: '桃学妹凑过来，小声给我讲了两页笔记。她离得有点近，我有点不敢转头。（桃好感 +8，快乐值 +2）',
+  },
+  {
+    id: 'dispenser',
+    emoji: '💧',
+    label: '和饮水机聊天',
+    desc: '聊聊人生，或者热水温度。',
+    effectText: '饮水机好感 +8 · 快乐值 +2',
+    effect: { aff: { dispenser: 8 }, happy: 2 },
+    result: '我和饮水机聊了几句。它说本机已经连续工作 4040 天，建议我珍惜每一口热水。（饮水机好感 +8，快乐值 +2）',
+  },
+];
+
+// 所有场景都放进 STORY.scenes，由 story/day1.js 到 day5.js 分别填充
+const STORY = {
+  start: 'd1_arrive',
+  scenes: {},
+};
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 周一 · 闭馆前五分钟（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  d1_arrive: {
+    chapter: '周一 · 18:40',
+    title: '靠窗第三张桌子',
+    text: [
+      '期末周的图书馆很吵。其实也没多吵，只是空调、翻书声、键盘声，还有远处不知道谁的塑料袋，全都很认真地占着自己的位置。',
+      '我坐在四楼靠窗第三张桌子，写了十分钟作业，又看了二十分钟手机，最后决定还是再打一局。',
+      '我叫七濑小雪，大二。怕黑，怕鬼，怕打雷，怕蟑螂，怕老师点名，怕当众发言，怕恐怖片，怕一个人走夜路，甚至有点怕头顶那台空调外机突然滴水。但最怕的还是期末挂科。',
+      '所以在这个学校里所有人都像在参加某种生存挑战的星期，我出现在图书馆，并且——至少表面上——是来学习的。',
+      '手机上方弹出一条座位预约通知：\n【续座成功。您的座位已保留至本周五 22:00。】\n【续订费用：一杯热水。】',
+      '一杯热水。我盯着这几个字看了一会儿。图书馆什么时候开始用这么具体的东西收钱了？还是说，这只是一句不太好笑的玩笑？我不太会判断别人是不是在开玩笑，通常只能先跟着笑一下，再看对方的表情。现在对方是一台饮水机，没有表情可看，这就有点为难了。',
+      '“同学，你的热水。”\n\n声音不大，就在我左边。我摘下一只耳机，转过头。桌旁只有一台亮着绿灯的饮水机。再过去一点，隔壁桌坐着一个穿深色外套的女生，黑发，耳机也只挂了一只，看起来很酷，低着头打游戏，从进馆到现在没抬过头。',
+      '我瞥了一眼她的屏幕。那个金光闪闪的角色，正是我抽了八十次都没出的限定勇者。\n我忽然觉得，自己今天来图书馆可能是一个错误。',
+    ],
+    choices: [
+      {
+        text: '（声音发抖）谢、谢谢，要温的。',
+        check: {
+          attr: 'courage',
+          difficulty: 55,
+          success: 'd1_water_ok',
+          fail: 'd1_water_fail',
+        },
+      },
+      {
+        text: '假装没听见，低头继续打游戏。',
+        to: 'd1_ignore',
+      },
+      {
+        text: '小声问隔壁桌的酷姐：“学姐……这台饮水机一直这样吗？”',
+        to: 'd1_ask_rin',
+      },
+    ],
+  },
+
+  d1_water_ok: {
+    chapter: '周一 · 18:41',
+    title: '有礼貌的现代人',
+    onEnter: { aff: { dispenser: 5 }, attrs: { courage: 1 }, happy: 1 },
+    text: [
+      '“谢、谢谢。要温的。”',
+      '我的声音比我预想的还要小，尾音几乎被空调声盖过去。',
+      '“好的，温水一杯。请慢用。”饮水机发出一声很轻快的咕噜声，“现在的年轻人，有礼貌。”',
+      '我不知道该怎么回答。被一台饮水机表扬礼貌，这件事如果写进期末周总结，大概会被当成胡话。隔壁桌的女生抬了抬眼皮，看了我一眼，又低下去，好像什么都没发生。',
+    ],
+    choices: [
+      { text: '（端起杯子，假装什么都没发生）', to: 'd1_girls' },
+    ],
+  },
+
+  d1_water_fail: {
+    chapter: '周一 · 18:41',
+    title: '战术性口误',
+    onEnter: { aff: { dispenser: 2 } },
+    text: [
+      '“要、要……要冷的！”',
+      '我本来想说要温的，舌头却先替我做了决定。',
+      '饮水机安静了两秒。“好的，冷水。本机只是台饮水机，不用这么害怕。”',
+      '我其实没有很害怕，只是事情发生得太突然了。隔壁桌传来一声很轻的闷笑。我假装没听见。',
+    ],
+    choices: [
+      { text: '（把冷水一饮而尽，冷静一下）', to: 'd1_girls' },
+    ],
+  },
+
+  d1_ignore: {
+    chapter: '周一 · 18:41',
+    title: '逃避可耻但有用',
+    onEnter: { happy: 2 },
+    text: [
+      '我把手机音量调大，假装那台饮水机只是空调外机在说话。',
+      '“逃避可耻但有用。”饮水机评价道，“本机敬你是条汉子。”',
+      '我没理它。我决定从今天开始，把这台饮水机当成幻听。反正期末周已经够让人产生幻觉了，再多一种也没什么。',
+    ],
+    choices: [
+      { text: '（假装自己是一个没有幻听的正常人）', to: 'd1_girls' },
+    ],
+  },
+
+  d1_ask_rin: {
+    chapter: '周一 · 18:41',
+    title: '学姐说习惯就好',
+    onEnter: { aff: { rin: 5 } },
+    text: [
+      '我鼓起勇气，小声问隔壁桌：“学姐……这台饮水机，一直这样吗？”',
+      '她抬起头。近看更帅了，眉眼干净，表情却像刚被数学题绑架过。',
+      '“嗯。”她说，“习惯就好。”',
+      '我想问这要怎么习惯，但她的表情告诉我，这个问题大概没有后续。果然，她又补了一句：“它嗓门大，但不咬人。”',
+      '这句话好像并没有安慰到我。但不知道为什么，我确实没那么怕了。',
+    ],
+    choices: [
+      { text: '（小声说谢谢，把椅子往她那边挪了挪）', to: 'd1_girls' },
+    ],
+  },
+
+  d1_girls: {
+    chapter: '周一 · 18:45',
+    title: '好巧',
+    text: [
+      '我还没从“你的热水”里缓过来，一杯热的奶茶出现在我手边。',
+      '“小雪学姐，好巧！”',
+      '我抬起头。叶月桃——图书馆勤工助学的学妹，笑起来很甜，消息却意外地灵通——正站在桌边，手里还提着另一杯同款奶茶。',
+      '巧。这个字用得确实很准。她每次都这么巧，巧到我怀疑“偶然”是不是她的值班内容之一。',
+      '“我今晚在四楼值班，看到学姐就顺便带了一杯。”她说，“半糖去冰，对吧？”',
+      '她连我昨天点了什么都知道。我一时不知道该先说谢谢，还是先问她是怎么知道的。',
+      '饮水机适时地“咕噜”了一声：“本机建议你们不要堵在饮水机前谈恋爱。本机的水还没烧开，心已经凉了。”',
+      '我差点被自己的口水呛到。',
+    ],
+    choices: [
+      {
+        text: '“……桃学妹，你怎么知道我喜欢半糖去冰？”',
+        to: 'd1_momo_reply',
+      },
+      {
+        text: '转头问隔壁桌：“学姐也玩《勇者再抽一张卡》？”',
+        to: 'd1_rin_reply',
+      },
+      {
+        text: '先喝口奶茶压压惊。',
+        to: 'd1_sip',
+      },
+    ],
+  },
+
+  d1_momo_reply: {
+    chapter: '周一 · 18:46',
+    title: '学妹的记性很好',
+    onEnter: { aff: { momo: 5 }, happy: 2 },
+    text: [
+      '“因为……我想知道啊。”桃眨了眨眼，回答得理直气壮，“而且学姐昨天也点了半糖去冰。我记性很好的。”',
+      '我“哦”了一声。她的记性好得有点过分，我在心里补充了一句，但没说出来。毕竟人家刚请我喝了奶茶。我这人虽然怂，基本礼貌还是有的。',
+      '桃把另一杯奶茶往我面前推了推：“学姐别担心，这杯没有下药。下了药的我自己喝。”',
+      '我看了看她，又看了看那杯奶茶。……她刚才是不是承认了什么？',
+    ],
+    choices: [
+      { text: '开始今晚的时间安排 →', to: 'd1_alloc' },
+    ],
+  },
+
+  d1_rin_reply: {
+    chapter: '周一 · 18:46',
+    title: '抽了八十次',
+    onEnter: { aff: { rin: 5 }, happy: 1 },
+    text: [
+      '“嗯。”她瞥了一眼自己的屏幕，“偶尔玩。”',
+      '“你那个限定勇者……”',
+      '“抽了八十次。”',
+      '我们同时沉默了。',
+      '“同病相怜。”她说。',
+      '她居然笑了一下，很浅，像图书馆窗外的路灯。',
+      '我本来想说“我八十一次”，但想了想，还是没说出口。',
+    ],
+    choices: [
+      { text: '开始今晚的时间安排 →', to: 'd1_alloc' },
+    ],
+  },
+
+  d1_sip: {
+    chapter: '周一 · 18:46',
+    title: '甜味让人镇定',
+    onEnter: { happy: 3 },
+    text: [
+      '我低头吸了一大口奶茶。甜味让我暂时忘记了这间图书馆里有一台会说话的饮水机。',
+      '“好喝吗？”桃期待地看着我。',
+      '“好喝。”我说。',
+      '“那就好。我挑了很久的。”',
+      '我总觉得这句话哪里不太对，但又说不出哪里不对。',
+    ],
+    choices: [
+      { text: '开始今晚的时间安排 →', to: 'd1_alloc' },
+    ],
+  },
+
+  d1_alloc: {
+    chapter: '周一 · 19:00',
+    title: '两格时间',
+    text: [
+      '四楼的人渐渐多起来，桌与桌之间只剩很窄的过道。我看了眼时间，晚上七点。离闭馆还有三个小时。',
+      '我拿起笔，又放下。今天的两格时间，到底拿来做什么好呢。',
+    ],
+    alloc: {
+      slots: 2,
+      options: ALLOC_OPTIONS,
+      next: 'd1_close',
+    },
+  },
+
+  d1_close: {
+    chapter: '周一 · 21:50',
+    title: '闭馆广播',
+    text: [
+      '21:50，闭馆音乐准时响起。',
+      '我正收拾东西，手机屏幕又亮了一下。',
+      '【续座确认：本周一至周五，四楼靠窗第三张桌子。】\n【本机友情提示：中途放弃续座，可能会被本机记在小本本上。】',
+      '我抬起头，看向那台饮水机。它亮着“保温中”的小灯，看起来无辜极了。',
+      '桃已经换下了值班的袖章，背好包站在楼梯口等我。凛学姐把耳机收进口袋，经过我桌边时停了一下：“明天还来吗？”',
+    ],
+    choices: [
+      { text: '“来。座位都续到周五了。”', to: 'd1_end_a' },
+      { text: '“……我是来学习的。”', to: 'd1_end_b' },
+      { text: '“你们明天也会来吗？”', to: 'd1_end_c' },
+    ],
+  },
+
+  d1_end_a: {
+    chapter: '周一 · 21:55',
+    title: '续座读者',
+    onEnter: { happy: 1 },
+    text: [
+      '“来。”我说，“反正我也没别的地方可去。”',
+      '凛点了点头。桃开心地“嗯！”了一声，好像我刚刚答应的是一场三人约会。',
+      '饮水机在我们身后“咕嘟”了一声：“续座读者，明天见。”',
+    ],
+    choices: [
+      { text: '回宿舍睡觉，明天再来 →', to: 'd2_intro' },
+    ],
+  },
+
+  d1_end_b: {
+    chapter: '周一 · 21:55',
+    title: '来学习的',
+    onEnter: { happy: 1 },
+    text: [
+      '“……我是来学习的。”我挺起胸膛。',
+      '“那刚才那个金光闪闪的限定勇者，是谁在抽？”凛问。',
+      '我张了张嘴，决定把这个问题交给明天的自己。',
+    ],
+    choices: [
+      { text: '回宿舍睡觉，明天再来 →', to: 'd2_intro' },
+    ],
+  },
+
+  d1_end_c: {
+    chapter: '周一 · 21:55',
+    title: '你们明天也会来吗',
+    onEnter: { aff: { rin: 2, momo: 2 } },
+    text: [
+      '“你们明天也会来吗？”',
+      '“会。”凛说。',
+      '“当然！”桃说，“我明天也值班。”',
+      '不知为什么，我忽然觉得期末周没那么难熬了。',
+    ],
+    choices: [
+      { text: '回宿舍睡觉，明天再来 →', to: 'd2_intro' },
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 周二 · 没借过的书（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  d2_intro: {
+    chapter: '周二 · 18:20',
+    title: '没借过的书',
+    text: [
+      '周二傍晚，我又一次走进四楼。',
+      '座位还是那张，饮水机还是那台，凛学姐还是那个姿势。我甚至怀疑她从昨天起就没动过。',
+      '“续座读者，欢迎回来。”饮水机说。',
+      '“晚上好。”我条件反射地回了一句，然后被自己的条件反射吓到了。',
+      '更不对劲的是，我打开图书馆的借阅记录，发现上面多了一本书：',
+      '《如何在三天内不挂科》\n借阅人：七濑小雪\n应还日期：本周五',
+      '我根本不记得自己借过这本书。',
+    ],
+    choices: [
+      { text: '问桃学妹：这本书是你帮我借的吗？', to: 'd2_ask_momo' },
+      { text: '问凛学姐：图书馆里……真的会有那种东西吗？', to: 'd2_ask_rin' },
+      { text: '先不管，先把座位占好。', to: 'd2_alloc' },
+    ],
+  },
+
+  d2_ask_momo: {
+    chapter: '周二 · 18:22',
+    title: '幽灵借阅',
+    onEnter: { aff: { momo: 3 } },
+    text: [
+      '“这本书啊……”桃接过我的手机看了一眼，表情微妙了一瞬，“系统里确实有借阅记录。不过别担心，我记得昨晚闭馆前，这本书还好好地在书架上。”',
+      '“那为什么……”',
+      '“可能是‘幽灵借阅’。”她压低声音，眼睛却亮亮的，“图书馆的怪谈之一。听说每学期期末周都会出现，专挑……嗯，不太想学习的人。”',
+      '她清了清嗓子，笑得很甜：“不过桃会帮学姐查清楚的。”',
+      '我看了看她，又看了看手机上那行借阅记录。不太想学习的人。这个描述倒是很准确，准确得让我有点不想承认。',
+    ],
+    choices: [
+      { text: '开始今天的时间安排 →', to: 'd2_alloc' },
+    ],
+  },
+
+  d2_ask_rin: {
+    chapter: '周二 · 18:22',
+    title: '比鬼更可怕',
+    onEnter: { aff: { rin: 3 } },
+    text: [
+      '“凛学姐，图书馆里……真的有那种东西吗？”',
+      '凛学姐盯着屏幕，手指没停：“哪种东西？”',
+      '“就是……会借书不还的……”',
+      '“有。”她说，“比鬼更可怕。”',
+      '我吓了一跳。',
+      '“我上学期借的一本书，逾期了三天。”她面不改色，“扣了我十二块。”',
+      '我一时分不清她是在安慰我，还是在恐吓我。',
+    ],
+    choices: [
+      { text: '开始今天的时间安排 →', to: 'd2_alloc' },
+    ],
+  },
+
+  d2_alloc: {
+    chapter: '周二 · 19:00',
+    title: '两格时间',
+    text: [
+      '晚上七点。我决定先不去想那本奇怪的书。',
+      '今天的两格时间，到底拿来做什么好呢。',
+    ],
+    alloc: {
+      slots: 2,
+      options: ALLOC_OPTIONS,
+      next: 'd2_coop',
+    },
+  },
+
+  d2_coop: {
+    chapter: '周二 · 21:00',
+    title: '本机的特别活动',
+    text: [
+      '晚上九点，我刚打算收心，饮水机忽然发出“叮咚”一声，像某种劣质抽卡游戏的提示音。',
+      '“本机特别活动，”它宣布，“今晚，只要你们三个人能通关《勇者再抽一张卡》的三人联机关卡，本机就考虑回答你们一个问题。”',
+      '“我们三个人？”桃指了指自己，又看了看我，最后看向凛学姐，“我、我不会玩这个……”',
+      '“没关系。”凛把手机转过来，屏幕上是全服前一百的徽章，“我带你。”',
+      '桃看了我一眼，又看了凛一眼，笑容甜美得像刚拆开的糖：“好啊。那学姐们可要好好教我。”',
+      '我低头看了看自己卡在第三关的账号，又看了看那台一脸无辜的饮水机。',
+      '我总觉得自己刚才好像答应了什么，又好像什么都没答应。',
+    ],
+    choices: [
+      { text: '“来都来了，三个人一起打一局！”', to: 'd2_coop_play' },
+      { text: '“你们玩吧，我再复习一会儿。”', to: 'd2_coop_skip' },
+    ],
+  },
+
+  d2_coop_play: {
+    chapter: '周二 · 21:05',
+    title: '三人联机',
+    onEnter: { flags: ['bond3'], aff: { rin: 3, momo: 3 }, happy: 4 },
+    text: [
+      '“来都来了。”我咬了咬牙，把椅子挪过去，“三个人一起打一局！”',
+      '桃坐在我们中间，捧着手机像捧着一颗定时炸弹；凛很自然地把手机横过来，开始指挥：',
+      '“你负责抽卡，桃负责……加油。我负责把对面打哭。”',
+      '“好！”桃大声说。',
+      '“这个游戏是合作模式，没有对面。”我小声提醒。',
+      '“那就把 boss 打哭。”凛面不改色。',
+    ],
+    choices: [
+      {
+        text: '开始闯关！',
+        check: {
+          attr: 'brain',
+          difficulty: 60,
+          success: 'd2_coop_win',
+          fail: 'd2_coop_lose',
+        },
+      },
+    ],
+  },
+
+  d2_coop_win: {
+    chapter: '周二 · 21:16',
+    title: '胜利',
+    onEnter: { happy: 5, aff: { rin: 4, momo: 4 }, attrs: { brain: 1 } },
+    text: [
+      '最后一击落下，屏幕上炸开一排金光闪闪的“胜利”。',
+      '“赢了——！”桃激动地抓住我的胳膊，“学姐，我是不是很有天赋！”',
+      '“你全程只按了三次加油键。”我说。',
+      '“那也是关键的三次。”',
+      '凛收起手机，看了我们俩一眼，嘴角很轻地弯了一下：“配合不错。下次还来。”',
+      '我注意到她说的是“下次”。',
+      '桃还抓着我的胳膊，抓得很紧。我本来想提醒她，想了想，还是没有。',
+    ],
+    choices: [
+      { text: '（把手机收起来，发现桃正盯着我看）', to: 'd2_momo_chat' },
+    ],
+  },
+
+  d2_coop_lose: {
+    chapter: '周二 · 21:16',
+    title: '把 boss 奶活了',
+    onEnter: { happy: 3, aff: { rin: 2, momo: 3 } },
+    text: [
+      '屏幕上跳出一行大字：【挑战失败】',
+      '桃在最后一秒手滑放出了治疗术，把残血的 boss 奶满了。凛学姐沉默地看着屏幕，罕见地愣住了三秒。',
+      '“我、我不是故意的……”桃快哭了。',
+      '“没事。”凛说，“我第一次见有人能把 boss 奶活。”',
+      '我没忍住，笑出了声。桃瞪了我一眼，自己也忍不住笑了。',
+      '……好像也没那么糟。至少这次失败，不用我一个人承担。',
+    ],
+    choices: [
+      { text: '（把手机收起来，发现桃正盯着我看）', to: 'd2_momo_chat' },
+    ],
+  },
+
+  d2_coop_skip: {
+    chapter: '周二 · 21:05',
+    title: '认真学习一次',
+    onEnter: { study: 4 },
+    text: [
+      '“你们玩吧，我再复习一会儿。”我艰难地把目光从手机屏幕上挪开。',
+      '凛学姐看了我一眼，没说什么，只是把耳机戴了回去：“行。本机记你认真学习一次。”',
+      '桃悄悄把一杯新的热水放在我手边：“那学姐加油，我们小声一点。”',
+      '我低头翻开书，忽然觉得复习好像也没那么难熬。……大概。',
+    ],
+    choices: [
+      { text: '（翻到那本奇怪的书，它自己跑了出来）', to: 'd2_book' },
+    ],
+  },
+
+  d2_momo_chat: {
+    chapter: '周二 · 21:18',
+    title: '怎么抽出来的',
+    text: [
+      '桃凑到我旁边，小声问：“小雪学姐，刚才那个金光闪闪的角色，是怎么抽出来的呀？”',
+      '她靠得很近。我能闻到她身上淡淡的奶茶味。',
+      '凛学姐坐在另一边，看似在整理背包，耳朵却明显往这边偏了一点。',
+      '我忽然有点不知道该怎么摆姿势了。',
+    ],
+    choices: [
+      { text: '认真教桃学妹玩', to: 'd2_teach_momo' },
+      { text: '把凛学姐也叫过来一起教', to: 'd2_teach_both' },
+      { text: '……先看看桃学妹的笔记', to: 'd2_ask_notes' },
+    ],
+  },
+
+  d2_teach_momo: {
+    chapter: '周二 · 21:25',
+    title: '抽卡玄学',
+    onEnter: { aff: { momo: 5 }, happy: 2 },
+    text: [
+      '“要先攒够十连。”我一本正经地说，“然后闭上眼睛，心诚则灵。”',
+      '“那学姐刚才闭眼了吗？”',
+      '“我闭了。所以我抽到了保底。”',
+      '桃笑得肩膀直抖。凛在旁边轻轻“哼”了一声，不知道是不是我的错觉。',
+    ],
+    choices: [
+      { text: '（那本奇怪的书忽然出现在桌角）', to: 'd2_book' },
+    ],
+  },
+
+  d2_teach_both: {
+    chapter: '周二 · 21:25',
+    title: '被夹在中间',
+    onEnter: { aff: { rin: 2, momo: 3 }, happy: 2 },
+    text: [
+      '“凛学姐也来听吗？”我转头。',
+      '“我不玩游戏。”凛说。',
+      '三秒后，她拉过椅子坐到了我另一边。',
+      '于是我坐在中间，左一句右一句地讲起了抽卡玄学。桃听得频频点头，凛偶尔纠正我一句“概率不是这样的”。',
+      '被两个人夹在中间的感觉……好像也没那么糟。',
+      '就是有点热。',
+    ],
+    choices: [
+      { text: '（那本奇怪的书忽然出现在桌角）', to: 'd2_book' },
+    ],
+  },
+
+  d2_ask_notes: {
+    chapter: '周二 · 21:25',
+    title: '桃的笔记',
+    onEnter: { aff: { momo: 2 }, study: 3 },
+    text: [
+      '“比起抽卡，我想先看看桃学妹的笔记。”',
+      '桃眼睛一亮，立刻从包里掏出一个贴满便签的本子：“我整理了大纲！学姐你看这里，老师划的重点……”',
+      '她的笔记字迹工整，重点清晰。我看了两页，忽然对期末有了一点信心。',
+      '凛学姐从旁边瞥了一眼：“……也借我看看。”',
+    ],
+    choices: [
+      { text: '（那本奇怪的书忽然出现在桌角）', to: 'd2_book' },
+    ],
+  },
+
+  d2_book: {
+    chapter: '周二 · 21:30',
+    title: '幽灵借阅',
+    text: [
+      '九点半，那本《如何在三天内不挂科》忽然出现在我的桌角，封面上的字像刚印上去一样新鲜。',
+      '我翻到第一页，上面多了一行手写的字：',
+      '“如果你也在期末周发愁，别担心。五楼有答案。——先一步到这里的人。”',
+      '“五楼？”桃凑过来看，“图书馆不是只有四层吗？”',
+      '凛的表情第一次认真起来：“这栋楼确实只有四层。”',
+      '饮水机在旁边“咕噜”了一声：“本机只负责续座和出热水，不负责解释。”',
+      '它负责续座和出热水，不负责解释。这句话听起来怎么像在推卸责任。',
+    ],
+    choices: [
+      {
+        text: '去服务台，礼貌地问清楚这本书的来历。',
+        check: {
+          attr: 'social',
+          difficulty: 60,
+          success: 'd2_book_ok',
+          fail: 'd2_book_fail',
+        },
+      },
+      { text: '先不管它，赶紧复习。', to: 'd2_book_ignore' },
+      { text: '问问饮水机：这本书要怎么还？', to: 'd2_book_water' },
+    ],
+  },
+
+  d2_book_ok: {
+    chapter: '周二 · 21:40',
+    title: '系统抽风',
+    onEnter: { aff: { momo: 3 }, study: 2, items: ['milkTeaCoupon'] },
+    text: [
+      '我深吸一口气，拿着书走到服务台，用尽量礼貌的语气把“我没借过这本书但它出现在我桌上”解释了一遍。',
+      '值班的老师推了推眼镜，查了查屏幕：“哦，系统 bug。这两天期末周，借阅系统老是抽风。我给你消掉。”',
+      '她顿了顿，又看了看我手里的书：“这本书……馆藏里没有啊。”',
+      '我低头一看，书脊上的条形码已经消失了，像从来没存在过。',
+      '“算了，可能是哪本旧书吧。”老师摆摆手，“下次注意休息，别太紧张。”',
+      '我回到座位，桃和凛都看着我。',
+      '“解决了？”桃问。',
+      '“解决了。”',
+      '桃开心地从包里掏出一张券：“这是奖励！楼下奶茶店半价券，我本来想留着自己用的。”',
+    ],
+    choices: [
+      { text: '（把券收好，继续今晚的收尾）', to: 'd2_end' },
+    ],
+  },
+
+  d2_book_fail: {
+    chapter: '周二 · 21:40',
+    title: '越说越乱',
+    onEnter: { aff: { momo: 2 }, study: 2 },
+    text: [
+      '我走到服务台，努力解释了半天，却越说越乱。',
+      '“所以你是说，这本书自己出现在你桌上，而你完全没有印象？”老师问。',
+      '“对、对的。”',
+      '“同学，期末周也要注意休息啊。”老师叹了口气，还是帮我消掉了记录，“下次记得自己借了什么。”',
+      '我灰溜溜地回到座位。桃正等着我，见我的表情不对，立刻凑了过来。',
+      '“没事没事，解决了就好。”她小声说，“学姐刚才很勇敢了。”',
+      '我忽然觉得，被安慰的感觉还不错。',
+    ],
+    choices: [
+      { text: '（把书塞进书包，继续今晚的收尾）', to: 'd2_end' },
+    ],
+  },
+
+  d2_book_ignore: {
+    chapter: '周二 · 21:40',
+    title: '假装它不存在',
+    onEnter: { study: 4 },
+    text: [
+      '我把书合上，塞到桌子最里面，决定假装它不存在。',
+      '“学姐，那本书……”桃小声问。',
+      '“复习。现在是复习时间。”我翻开笔记本。',
+      '不知道是不是心理作用，接下来的一小时我学得格外专注。',
+      '那本书安静地躺在桌角，像在等我。',
+    ],
+    choices: [
+      { text: '（收拾东西，准备闭馆）', to: 'd2_end' },
+    ],
+  },
+
+  d2_book_water: {
+    chapter: '周二 · 21:40',
+    title: '问饮水机',
+    onEnter: { aff: { dispenser: 3 }, happy: 2 },
+    text: [
+      '我抱着书走到饮水机前：“请问，这本没借过的书要该怎么还？”',
+      '饮水机沉默片刻：“本机只负责出热水。不过，这本书上写的是‘五楼’，你为什么不问问五楼？”',
+      '“图书馆没有五楼。”',
+      '“是吗。”饮水机说，“那本机就不知道了。”',
+      '我决定不和一个饮水机争论。',
+    ],
+    choices: [
+      { text: '（把书塞进书包，准备闭馆）', to: 'd2_end' },
+    ],
+  },
+
+  d2_end: {
+    chapter: '周二 · 21:50',
+    title: '耳机和橘子糖',
+    onEnter: { aff: { rin: 2, momo: 2 }, items: ['headphones', 'candy'] },
+    text: [
+      '闭馆音乐再次响起。',
+      '我把那本奇怪的书夹进书包。凛学姐走过我桌边时，扔过来一副耳机：',
+      '“你太容易被吓到了。这个借你，戴上就听不见那些声音了。”',
+      '耳机是降噪的，上面还带着一点她的体温。',
+      '桃从包里摸出一颗橘子糖，放在我手心里：“学姐要是害怕，就吃这个。甜的，能压惊。”',
+      '我低头看了看手里的耳机和糖，又看了看站在桌边的两个人。',
+      '……这算是，被保护了吗？',
+      '饮水机忽然又开口：“本机友情提醒：明天晚上九点以后，不要随便按电梯里多出来的按钮。”',
+      '“什么按钮？”我问。',
+      '“本机只是台饮水机。”它说，“晚安。”',
+    ],
+    choices: [
+      { text: '“……明天见。”', to: 'd3_intro' },
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 周三 · 五楼按钮（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  d3_intro: {
+    chapter: '周三 · 18:40',
+    title: '电梯里的第五层',
+    text: [
+      '周三。',
+      '我一进门，桃就迎上来，脸红红的，像刚跑完步：“小雪学姐！今天四楼人多，我帮你占了老位置。”',
+      '凛学姐已经坐在旁边，看见我，抬了抬下巴，算作招呼。',
+      '我把书包放下，发现桌上放着一张打印纸。',
+      '《校园怪谈·图书馆篇》\n据说期末周的晚上九点以后，图书馆的电梯会多出一个“5”楼的按钮。\n按下去的人，会进入一间永远安静的自习室。\n那里有写不完的卷子，和永远停在 21:59 的钟。\n\n——叶月桃 整理',
+      '“你整理的？”我问。',
+      '“嗯！”桃点头，又小声补充，“不过我还没验证过。”',
+      '没验证过。也就是说，这张纸上的内容目前只完成了“写下来”这一步。我看了看她，觉得她好像还挺期待验证的。',
+      '饮水机“咕噜”一声：“本机提醒：五楼不在本机服务范围内。”',
+    ],
+    choices: [
+      { text: '先安排今天的两格时间 →', to: 'd3_alloc' },
+    ],
+  },
+
+  d3_alloc: {
+    chapter: '周三 · 19:00',
+    title: '两格时间',
+    text: [
+      '晚上七点，四楼的灯一盏盏亮起来。',
+      '今天的两格时间，到底拿来做什么好呢。',
+    ],
+    alloc: {
+      slots: 2,
+      options: ALLOC_OPTIONS,
+      next: 'd3_event',
+    },
+  },
+
+  d3_event: {
+    chapter: '周三 · 21:10',
+    title: '五楼按钮',
+    text: [
+      '晚上九点十分，我起身去接水。经过电梯时，我发现按钮面板上真的多了一个数字：',
+      '5',
+      '那个“5”发着柔和的暖光。',
+      '桃从我身后探出头：“学姐……”',
+      '凛双手插在外套口袋里，盯着那个按钮看了一会儿：“去看看？”',
+      '“不太好吧……”我后退半步，“万一回不来怎么办？”',
+      '“不会。”凛说，“我拉你。”',
+      '桃立刻抓住我另一边袖子：“那、那我也去！我查过资料，这种怪谈一般只要遵守规则就没事……大概。”',
+      '“本机建议你们别去。”饮水机远远地说，“但本机只是台饮水机。”',
+    ],
+    choices: [
+      { text: '去五楼看看。', to: 'd3_elev' },
+      { text: '不去了，三个人一起留在四楼。', to: 'd3_stay' },
+      { text: '装没看见，回座位复习。', to: 'd3_study' },
+    ],
+  },
+
+  d3_elev: {
+    chapter: '周三 · 21:12',
+    title: '电梯上行',
+    text: [
+      '电梯门缓缓合上。我被夹在中间：左边是凛学姐，右边是桃。',
+      '“别怕。”凛说。她看起来面无表情，但握着我的那只手很稳。',
+      '“我、我也在！”桃挽住我的胳膊，声音有点抖，手却攥得很紧。',
+      '我觉得自己像一块被两片面包夹起来的火腿。……不对，这种时候为什么还在想吃的。',
+      '……',
+      '“叮。”',
+      '五楼到了。',
+      '门打开，是一间灯光温暖的自习室。一排排座位，每张桌上都摊着一份卷子。墙上的钟停在 21:59。',
+      '“同学，随便坐。”里面传来一个女声，“写完这一套，就可以轻松了。”',
+    ],
+    choices: [
+      { text: '和她们一起走进去。', to: 'd3_ghost1' },
+    ],
+  },
+
+  d3_ghost1: {
+    chapter: '周三 · 21:15',
+    title: '五楼的学姐',
+    text: [
+      '自习室最里面，坐着一个穿旧校服的学姐。她低着头，笔尖在卷子上飞快地移动，桌上堆着厚厚一摞写满的卷子。',
+      '“还有一套。”她说，“写完就可以休息了。”',
+      '“那个……”我小声开口，“你是……”',
+      '“管理员。”她头也不抬，“负责让不专心的学生好好复习。”',
+      '桃下意识往我身后躲了躲；凛往前站了半步，挡在我侧前方。',
+      '“你们也是来复习的吗？”她终于抬起头，露出一张很普通、很疲惫的脸，“正好。最后一题，帮我看看选什么。”',
+      '她推过来的卷子上只有一道题：',
+      '【期末周，最正确的做法是：】\nA. 通宵刷题，直到天荒地老\nB. 适度复习，适当休息\nC. 再来一局，就一局\nD. 和喜欢的人一起自习',
+    ],
+    choices: [
+      { text: '选 A：通宵刷题，直到天荒地老。', to: 'd3_ghost_answer_a' },
+      { text: '选 B：适度复习，适当休息。', to: 'd3_ghost_answer_b' },
+      { text: '选 C：再来一局，就一局。', to: 'd3_ghost_answer_c' },
+      { text: '选 D：和喜欢的人一起自习。', to: 'd3_ghost_answer_d' },
+    ],
+  },
+
+  d3_ghost_answer_a: {
+    chapter: '周三 · 21:18',
+    title: '标准错误答案',
+    text: [
+      '“选 A。”我说，“通宵刷题，直到天荒地老。”',
+      '学姐认真地点了点头：“很好。标准答案。”',
+      '桃小声说：“可是学姐，你的黑眼圈好重……”',
+      '“那是因为我还没通宵够。”学姐回答得斩钉截铁。',
+      '我忽然觉得，她可能真的需要有人帮她按一下别的按钮。',
+    ],
+    choices: [
+      { text: '（看向桌上的考试平板）', to: 'd3_ghost2' },
+    ],
+  },
+
+  d3_ghost_answer_b: {
+    chapter: '周三 · 21:18',
+    title: '适度复习',
+    onEnter: { study: 2 },
+    text: [
+      '“选 B。”我说，“适度复习，适当休息。”',
+      '学姐低头看着卷子，很久没有说话。“……正确。”她说，“可我每次选了 B，都会想，是不是还不够努力。”',
+      '我看着她桌上那摞快要比人还高的卷子，忽然明白了什么。',
+    ],
+    choices: [
+      { text: '（看向桌上的考试平板）', to: 'd3_ghost2' },
+    ],
+  },
+
+  d3_ghost_answer_c: {
+    chapter: '周三 · 21:18',
+    title: '再来一局',
+    onEnter: { happy: 2 },
+    text: [
+      '“C。”我鬼使神差地说，“再来一局。”',
+      '桃瞪大了眼睛：“学姐！”',
+      '“这个选项……”学姐看着卷子，认真思考了三秒，“在我那时候，还没有。”',
+      '我心想，那现在算有吗。但看她那个样子，我最后还是把话咽了回去。',
+    ],
+    choices: [
+      { text: '（看向桌上的考试平板）', to: 'd3_ghost2' },
+    ],
+  },
+
+  d3_ghost_answer_d: {
+    chapter: '周三 · 21:18',
+    title: '和喜欢的人一起',
+    onEnter: { aff: { rin: 2, momo: 2 }, happy: 2 },
+    text: [
+      '“D。”我的声音小得像蚊子叫，“和喜欢的人一起自习。”',
+      '两道视线同时落在我身上。我目不斜视，假装在看卷子。',
+      '“……原来还有这个选项。”学姐轻声说。她的笔尖顿了顿，在 D 上画了一个很小的圈。',
+      '我听见左边有人轻轻吸了口气，右边有人把袖子攥紧了。',
+      '我决定把注意力继续放在卷子上。虽然那上面只有一道题。',
+    ],
+    choices: [
+      { text: '（看向桌上的考试平板）', to: 'd3_ghost2' },
+    ],
+  },
+
+  d3_ghost2: {
+    chapter: '周三 · 21:20',
+    title: '【交卷】',
+    text: [
+      '“我已经在这里写了很多年了。”学姐放下笔，“每次写完一套，就觉得还不够；再写一套，又觉得还能再多写一点。后来我忘了，自己到底在等哪一天结束。”',
+      '她看向桌角那台和我手机同步的考试平板，上面只有两个按钮：',
+      '【交卷】　【再来一套】',
+      '“我不敢按左边那个。”她说。',
+      '我看了看凛学姐，又看了看桃。三只手在那一刻同时伸了出去，然后撞在了一起。',
+      '“一起。”凛说。',
+      '“嗯！”桃说。',
+      '我深吸一口气。手在发抖，但我没有缩回来。',
+    ],
+    choices: [
+      {
+        text: '伸手和她们一起按下【交卷】。',
+        check: {
+          attr: 'courage',
+          difficulty: 55,
+          success: 'd3_ghost_win',
+          fail: 'd3_ghost_fail',
+        },
+      },
+    ],
+  },
+
+  d3_ghost_win: {
+    chapter: '周三 · 21:24',
+    title: '已交卷',
+    onEnter: {
+      flags: ['bond3', 'five_floor_done'],
+      items: ['fiveFloorTicket'],
+      aff: { rin: 4, momo: 4 },
+      happy: 5,
+      attrs: { courage: 1 },
+    },
+    text: [
+      '我按下了【交卷】。',
+      '屏幕跳出一行绿字：【已交卷。辛苦了。】',
+      '满屋子的卷子像被风吹过一样，一页页消失。学姐看着空荡荡的桌面，愣了很久，然后笑了。',
+      '“原来按下去，真的会结束啊。”她站起身，把一个小东西放进我手里，“这个给你们。谢谢你们替我按了这个按钮。”',
+      '那是一张旧旧的纪念券，上面印着：【五楼休馆纪念·凭此券可在梦里免费自习（不保证有网）】。',
+      '“去吧。”她说，“帮我多玩一会儿。”',
+    ],
+    choices: [
+      { text: '（和她们一起离开五楼）', to: 'd3_end' },
+    ],
+  },
+
+  d3_ghost_fail: {
+    chapter: '周三 · 21:24',
+    title: '三个人一起按',
+    onEnter: {
+      flags: ['bond3', 'five_floor_done'],
+      items: ['fiveFloorTicket'],
+      aff: { rin: 3, momo: 3 },
+      happy: 4,
+    },
+    text: [
+      '我的手抖得太厉害，一连点到了三次【再来一套】。卷子像下雪一样从打印机里涌出来。',
+      '“对不起对不起对不起——”',
+      '“没事。”凛握住我的手腕，替我稳住手指，“我数三二一，一起按。”',
+      '“三、二、一——”',
+      '【已交卷。辛苦了。】',
+      '卷子消失了。学姐愣愣地看着空桌面，忽然笑了：“原来要三个人按才行。”',
+      '“不是。”凛面不改色地说，“是她手抖。但结果一样。”',
+      '桃笑出了声，我红着脸，把脸埋进围巾里。',
+      '学姐把一张纪念券塞进我手里：“谢谢你们。帮我多玩一会儿。”',
+    ],
+    choices: [
+      { text: '（和她们一起离开五楼）', to: 'd3_end' },
+    ],
+  },
+
+  d3_stay: {
+    chapter: '周三 · 21:15',
+    title: '留在四楼',
+    onEnter: { flags: ['bond3'], aff: { rin: 4, momo: 4 }, happy: 5 },
+    text: [
+      '我摇了摇头：“不去了。五楼听起来就很累。”',
+      '“我也是这么想的。”桃立刻附和。',
+      '凛笑了笑，把那颗按亮的“5”楼按钮抛在脑后，拉过一张椅子坐下：“那我们干什么？”',
+      '桃从包里掏出一副纸牌：“我带了 UNO！”',
+      '“图书馆不能大声喧哗。”凛说。',
+      '“那我们小声地玩。”',
+      '于是，在期末周的图书馆四楼，三个人围着一张小桌子，小声地玩了四局 UNO。我被加了八张牌，凛只差一张就赢了，桃靠一张万能牌完成了惊天逆转。',
+      '我输得很惨。但不知道为什么，我笑得很开心。',
+    ],
+    choices: [
+      { text: '（收拾牌，准备闭馆）', to: 'd3_end' },
+    ],
+  },
+
+  d3_study: {
+    chapter: '周三 · 21:15',
+    title: '假装没看见',
+    onEnter: { study: 5 },
+    text: [
+      '我假装没看见那个“5”，转身回到座位，翻开了书。',
+      '桃和凛也没有再提。她们安静地坐回我旁边，一个整理笔记，一个戴上耳机。过了一会儿，凛把耳机分了我一半，里面放着很轻的音乐。',
+      '我居然真的看进去了两页。',
+    ],
+    choices: [
+      { text: '（收拾东西，准备闭馆）', to: 'd3_end' },
+    ],
+  },
+
+  d3_end: {
+    chapter: '周三 · 22:00',
+    title: '闭馆',
+    text: [
+      '闭馆音乐响起时，我伸了个懒腰，忽然觉得这一天过得比想象中快。',
+      '“明天是考前最后一天了。”桃收拾着书包，小声说。',
+      '“嗯。”凛应了一声，把耳机线绕好，顺手放进我的口袋里，“明天还我。”',
+      '“那是我的耳机吗？”我问。',
+      '“现在是你的了。”她说。',
+      '“……”',
+      '我决定不追究。今天已经够魔幻了。',
+      '经过饮水机时，它说：“续座剩余两天。请珍惜。”',
+    ],
+    choices: [
+      { text: '回宿舍，明天再来 →', to: 'd4_intro' },
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 周四 · 考前一天（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  d4_intro: {
+    chapter: '周四 · 18:10',
+    title: '考前一天',
+    text: [
+      '周四，期末考前一天。',
+      '图书馆里弥漫着一种“再不学就完了”的凝重气氛，连空气都变得稀薄。我抱着书走进四楼，发现桃和凛已经坐在老位置上了。',
+      '“今天也要一起加油。”桃把两杯热饮摆好，冲我笑。',
+      '凛点了点头，视线在我脸上一扫而过：“你黑眼圈很重。”',
+      '“昨晚没睡好。”我老老实实说。',
+      '“嗯。像我当年抽卡抽到凌晨三点之后的样子。”',
+      '我分不清这算安慰还是自曝。',
+      '不过被她这么一说，我好像也没那么紧张了。',
+    ],
+    choices: [
+      { text: '开始今天的两格时间 →', to: 'd4_alloc' },
+    ],
+  },
+
+  d4_alloc: {
+    chapter: '周四 · 19:00',
+    title: '两格时间',
+    text: [
+      '考前的最后一晚。我看着面前的两格时间，忽然有点舍不得随便用掉。',
+      '今天的两格时间，到底拿来做什么好呢。',
+    ],
+    alloc: {
+      slots: 2,
+      options: ALLOC_OPTIONS,
+      next: 'd4_momo_truth',
+    },
+  },
+
+  d4_momo_truth: {
+    chapter: '周四 · 21:00',
+    title: '学妹的笔记本',
+    text: [
+      '晚上九点，桃起身去整理书架。一本贴满便签的笔记本从她包里滑了出来，“啪”地掉在地上。',
+      '我弯腰去捡，看到了摊开的那一页：',
+      '【小雪学姐观察日记】\n· 怕黑、怕鬼、怕打雷、怕蟑螂、怕当众发言\n· 喜欢半糖去冰的奶茶\n· 打游戏时会咬下嘴唇\n· 期末周总坐在四楼靠窗第三张桌子\n· 紧张的时候会偷偷深呼吸\n· 今天也要装作偶遇的样子，带两杯奶茶',
+      '下面是密密麻麻的“今日份小雪学姐”记录，连我昨天打哈欠的次数都写得清清楚楚。',
+      '我蹲在那里，一时不知道是该把本子合上，还是该假装自己从来没有眼睛。',
+      '桃站在书架旁，整张脸从脖子红到耳尖。',
+      '“我、我可以解释……”她的声音越来越小，“其实我不是偶遇。我从开学就注意到学姐了。我申请四楼的排班、记住你坐哪里、喜欢喝什么……我想离你近一点。是不是、很讨厌？”',
+    ],
+    choices: [
+      { text: '“不讨厌。其实……我也有点期待每天遇见你。”', to: 'd4_momo_yes' },
+      { text: '“桃学妹，你有点吓到我了……不过，还是谢谢你。”', to: 'd4_momo_honest' },
+      { text: '脸烫得说不出话，把奶茶举起来挡住脸。', to: 'd4_momo_shy' },
+    ],
+  },
+
+  d4_momo_yes: {
+    chapter: '周四 · 21:04',
+    title: '有点期待',
+    onEnter: { flags: ['momo_truth'], aff: { momo: 10 }, happy: 5, attrs: { courage: 1 } },
+    text: [
+      '“不讨厌。”我听见自己的声音，比想象中稳，“其实……我也有一点期待每天遇见你。”',
+      '桃愣住了，眼睛一点点睁大。然后她笑了，比之前任何一次都开心，连耳朵尖都在发光。',
+      '“那、那我可以继续给学姐带奶茶吗？”',
+      '“嗯。”',
+      '“也可以继续占座位吗？”',
+      '“这个……可以。”',
+      '“那，考完试之后，可以继续‘偶遇’吗？”',
+      '我被她看得有点招架不住，只能点头。',
+    ],
+    choices: [
+      { text: '（桃心满意足地回书架去了）', to: 'd4_rin_truth' },
+    ],
+  },
+
+  d4_momo_honest: {
+    chapter: '周四 · 21:04',
+    title: '温柔的回答',
+    onEnter: { flags: ['momo_truth'], aff: { momo: 4 } },
+    text: [
+      '“桃学妹，你有点吓到我了……”我斟酌着用词，“不过，谢谢你每天的奶茶。也谢谢你记得我那么多事。”',
+      '桃的肩膀慢慢放松下来。她低头笑了一下：“学姐真是的，连拒绝都这么温柔。”',
+      '“我不是拒绝——”',
+      '“我知道。”她抬起头，眼睛亮亮的，“所以我会继续努力的。考完试，学姐再认真回答我一次，好不好？”',
+    ],
+    choices: [
+      { text: '（桃抱着笔记本回书架去了）', to: 'd4_rin_truth' },
+    ],
+  },
+
+  d4_momo_shy: {
+    chapter: '周四 · 21:04',
+    title: '说不出话',
+    onEnter: { flags: ['momo_truth'], aff: { momo: 7 }, happy: 2 },
+    text: [
+      '我张了张嘴，一个字也说不出来。脸烫得像刚出锅的关东煮，我下意识举起奶茶，挡住了半张脸。',
+      '桃看着我通红的耳朵，忍不住笑出了声。',
+      '“学姐，你这样……我会当你默认了的。”',
+      '“我、我没有……”',
+      '“那就是还有机会。”她背着手，弯起眼睛，“考完试，我会再问一次的。学姐要好好想哦。”',
+    ],
+    choices: [
+      { text: '（桃背着手，轻快地走回书架）', to: 'd4_rin_truth' },
+    ],
+  },
+
+  d4_rin_truth: {
+    chapter: '周四 · 21:30',
+    title: '半张猫猫书签',
+    text: [
+      '桃回书架去了。我坐回座位，心跳还没完全平复下来，就看到凛学姐正在把散落的东西收回包里。',
+      '一个旧旧的钥匙扣掉了出来，滚到我脚边。',
+      '我捡起来。那是一只掉了漆的猫猫书签，只有一半。猫的耳朵上，用稚嫩的笔迹画着一颗歪歪扭扭的小星星。',
+      '我的呼吸停了一拍。',
+      '我拉开自己的笔袋夹层。那里一直放着另半张书签。两半拼在一起，正好是一只完整的猫。',
+      '“……这个。”凛学姐看着我手里的东西，声音少见地顿住了，“你从哪里拿到的？”',
+      '“学姐，你小时候……是不是住在我家隔壁？”',
+      '那些被时间盖住的画面一起涌了回来：旧公寓楼下的小图书馆、分着吃的橘子糖、一张被撕成两半的猫猫书签。',
+      '“以后还要一起在图书馆学习。”小小的我举着半张书签。\n“学完干什么？”小小的她问。\n“学完……就打游戏！”',
+      '后来，她家搬走了。再后来，我们都没有再见过对方。',
+      '“小凛……？”',
+      '她看了我很久。“别叫我小凛。”她转过头去。我看见她的耳根慢慢红了。',
+    ],
+    choices: [
+      { text: '“小凛……是你吗？”', to: 'd4_rin_yes' },
+      { text: '把另一半书签拿出来，拼给她看。', to: 'd4_rin_token' },
+      { text: '“学姐，你小时候是不是特别爱哭？”', to: 'd4_rin_tease' },
+    ],
+  },
+
+  d4_rin_yes: {
+    chapter: '周四 · 21:34',
+    title: '好久不见',
+    onEnter: { flags: ['rin_truth'], items: ['bookmark'], aff: { rin: 10 }, happy: 5, attrs: { courage: 1 } },
+    text: [
+      '“小凛……是你吗？”',
+      '她看着我，看了很久很久。然后，我看见那个总是很酷的学姐，很轻很轻地笑了一下，像小时候一样。',
+      '“嗯。”她说，“是我。好久不见，小雪。”',
+      '“你以前不这么叫我的。”',
+      '“……人总是会变的。”',
+      '她说这话的时候，耳朵还是红的。',
+    ],
+    choices: [
+      { text: '（把两半书签拼好，放在桌子中间）', to: 'd4_tension' },
+    ],
+  },
+
+  d4_rin_token: {
+    chapter: '周四 · 21:34',
+    title: '拼好的猫',
+    onEnter: { flags: ['rin_truth'], items: ['bookmark'], aff: { rin: 8 }, happy: 3 },
+    text: [
+      '我拉开笔袋夹层，拿出另一半书签，把两半拼在一起。猫的耳朵上，那颗歪歪扭扭的小星星终于完整了。',
+      '凛学姐盯着它，许久，伸手碰了碰那道撕开的痕迹。',
+      '“你还留着。”她说。',
+      '“你也是。”',
+      '“嗯。”她收回手，别开视线，“那就……重新认识一下吧。我是九条凛。”',
+      '“我是七濑小雪。”',
+      '“嗯。”她点点头，目光落在拼好的书签上，“以后……别再弄丢了。”',
+    ],
+    choices: [
+      { text: '（把拼好的书签放在桌子中间）', to: 'd4_tension' },
+    ],
+  },
+
+  d4_rin_tease: {
+    chapter: '周四 · 21:34',
+    title: '战术性流泪',
+    onEnter: { flags: ['rin_truth'], items: ['bookmark'], aff: { rin: 5 }, happy: 3 },
+    text: [
+      '“学姐，你小时候是不是特别爱哭？”我鬼使神差地问。',
+      '“谁说的。”',
+      '“我。我记得有一次你摔倒了，哭得整条街都听见了。”',
+      '凛学姐沉默了三秒。“……那不是哭。那是战术性流泪。”',
+      '“被橘子糖哄好的那种战术？”',
+      '“七濑小雪。”',
+      '她连名带姓地叫我，但耳朵尖红得像那颗橘子糖。我忽然觉得，这个总是很酷的学姐，好像和记忆里的“小凛”重合了。',
+    ],
+    choices: [
+      { text: '（把拼好的书签放在桌子中间）', to: 'd4_tension' },
+    ],
+  },
+
+  d4_tension: {
+    chapter: '周四 · 21:50',
+    title: '本机检测到醋酸',
+    text: [
+      '桃抱着整理好的书，回到桌边，正好看到我们俩中间拼好的猫猫书签。',
+      '“哇，好可爱的书签。”她笑着说，“是九条学姐的吗？”',
+      '“嗯。小时候的。”凛回答。',
+      '“小时候？”桃的笑容停了一瞬，很快又恢复了，“学姐和小雪学姐，小时候就认识啊。”',
+      '不知是不是我的错觉，空气里的温度好像降了两度。',
+      '凛学姐看回去，很平静：“嗯。很久以前。”',
+      '桃“哦”了一声，低头整理书脊，动作比平时用力了一点。',
+      '饮水机在这时“咕噜”了一声，发出满意的电子音：“本机检测到空气中醋酸浓度超标。温馨提示：热水可以冲泡醋，但本机不建议。”',
+      '我看看左边，又看看右边，忽然很想把自己缩成一张书签，夹进书里。',
+    ],
+    choices: [
+      {
+        text: '硬着头皮说：“你们……都是我很重要的人。”',
+        check: {
+          attr: 'social',
+          difficulty: 60,
+          success: 'd4_tension_ok',
+          fail: 'd4_tension_fail',
+        },
+      },
+      { text: '假装去接水，逃到饮水机旁边。', to: 'd4_tension_escape' },
+      { text: '低头假装看书，装死。', to: 'd4_tension_silent' },
+    ],
+  },
+
+  d4_tension_ok: {
+    chapter: '周四 · 21:55',
+    title: '很重要的人',
+    onEnter: { aff: { rin: 5, momo: 5 }, happy: 4, attrs: { social: 1 } },
+    text: [
+      '“你们……”我深吸一口气，把书签和奶茶都按在桌上，“都是我很重要的人，所以别吵架。”',
+      '桃和凛同时看向我。',
+      '“我没和她吵架。”凛说。',
+      '“我也没有啦。”桃笑得甜甜的，“我只是在想，明天考完试要和小雪学姐去哪里玩。”',
+      '“她明天要和我去图书馆还书。”凛面不改色。',
+      '“那我陪学姐去。”',
+      '“……”',
+      '我看着两个人你一句我一句，忽然觉得，期末周也许还没有那么糟。',
+    ],
+    choices: [
+      { text: '（三个人一起收拾东西，准备闭馆）', to: 'd4_end' },
+    ],
+  },
+
+  d4_tension_fail: {
+    chapter: '周四 · 21:55',
+    title: '音量超标',
+    onEnter: { aff: { rin: 2, momo: 2 }, happy: 1 },
+    text: [
+      '“你们……你们都是我很重要的人！”我鼓起勇气说。',
+      '声音比预想的大了一点。旁边两桌的同学齐刷刷地看向我。',
+      '桃和凛也愣住了。',
+      '“……小声一点。”凛把外套往我头上一罩，声音里带着一点笑意。',
+      '“学姐，图书馆要安静。”桃也忍不住笑了，顺手把书签往我这边推了推。',
+      '我的脸埋在凛的外套里，觉得自己刚才那句话的勇气值大概已经透支到了下学期。',
+    ],
+    choices: [
+      { text: '（三个人一起收拾东西，准备闭馆）', to: 'd4_end' },
+    ],
+  },
+
+  d4_tension_escape: {
+    chapter: '周四 · 21:55',
+    title: '逃到饮水机旁边',
+    onEnter: { aff: { dispenser: 5 } },
+    text: [
+      '我当机立断，端着杯子逃到了饮水机旁边。',
+      '“本机检测到你的心率偏高。”饮水机说。',
+      '“闭嘴。”',
+      '“本机只是台饮水机。不过本机建议你回去。逃得了一时，逃不了一世。”',
+      '我回头看了一眼。桃和凛正隔着两张桌子对视，脸上都挂着很体面的微笑。',
+      '我决定再接一杯热水。',
+    ],
+    choices: [
+      { text: '（端着热水回去收拾东西）', to: 'd4_end' },
+    ],
+  },
+
+  d4_tension_silent: {
+    chapter: '周四 · 21:55',
+    title: '装死',
+    onEnter: { study: 2 },
+    text: [
+      '我选择低头看书。',
+      '书上的字像一群游来游去的小蝌蚪，我盯了三分钟，一页都没看进去。',
+      '桃和凛的视线在我头顶上方无声地交锋了几个来回，最后不知道达成了什么共识，各自低下头做自己的事。',
+      '我虽然什么都没解决，但至少……我活下来了。',
+    ],
+    choices: [
+      { text: '（三个人一起收拾东西，准备闭馆）', to: 'd4_end' },
+    ],
+  },
+
+  d4_end: {
+    chapter: '周四 · 22:00',
+    title: '考前的夜晚',
+    onEnter: { study: 2 },
+    text: [
+      '闭馆音乐响起时，我发现自己的书只翻了两页，笔记倒是被桃画满了小星星。',
+      '“明天考试加油。”桃把最后一颗橘子糖放在我掌心，“考完试，我在图书馆等学姐。”',
+      '“我也是。”凛说，“有些话，考完再说。”',
+      '两个人同时说完，又同时别开了视线。',
+      '我捏着糖，看了看左边的凛，又看了看右边的桃，心跳有点快。',
+      '……明天先是考试。对，先考试。',
+      '我收拾好东西，临走前还是把那本重点塞进了书包。',
+      '饮水机在我们身后响亮地“咕嘟”了一声。“本机祝各位考生旗开得胜。挂科别找我，本机不负责。”',
+    ],
+    choices: [
+      { text: '回家，准备明天的考试。', to: 'd5_intro' },
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 周五 · 期末考与最后一局（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  d5_intro: {
+    chapter: '周五 · 8:30',
+    title: '期末考的日子',
+    onEnter: { study: 2, happy: 2 },
+    text: [
+      '周五，期末周的最后一天。',
+      '我起了个大早，破天荒地没有先打开《勇者再抽一张卡》。枕头边的猫猫书签、降噪耳机和橘子糖被我一样样收进包里。',
+      '图书馆四楼的灯还没全亮。桃已经等在门口，手里举着三杯热饮；凛靠着墙，看到我就把耳机摘下来。',
+      '“考前最后两格时间。”桃把热饮分给我和凛，认真得像在宣布什么重要事项，“学姐，安排一下？”',
+      '我低头看了看手里的热饮，又看了看她们。考前最后的两格时间，该怎么用？',
+    ],
+    choices: [
+      { text: '安排考前最后两格时间 →', to: 'd5_alloc' },
+    ],
+  },
+
+  d5_alloc: {
+    chapter: '周五 · 9:00',
+    title: '考前最后两格时间',
+    text: [
+      '这是期末周最后的两格时间了。',
+      '我打算怎么用？',
+    ],
+    alloc: {
+      slots: 2,
+      options: ALLOC_OPTIONS,
+      next: 'd5_exam',
+    },
+  },
+
+  d5_exam: {
+    chapter: '周五 · 14:00',
+    title: '期末考',
+    text: [
+      '下午两点，考试开始。',
+      '我坐在考场里，手心有点出汗。试卷发下来，我深吸一口气，把会做的题先写完，再回头啃那些不太确定的。',
+      '……时间一分一秒地过去。我放下笔，看着写得满满当当的答题纸。',
+      '饮水机不会出现在这里。桃和凛也不在。接下来，只看我自己了。',
+    ],
+    choices: [
+      {
+        text: '交卷。',
+        to: (state) => (state.study >= LIMITS.passStudy ? 'd5_after_exam' : 'end_bad'),
+      },
+    ],
+  },
+
+  d5_after_exam: {
+    chapter: '周五 · 19:00',
+    title: '闭馆前的最后一局',
+    text: [
+      '考完试，我回到图书馆。座位还在，饮水机还亮着“工作中”的小灯。',
+      '【续座到期提醒：本周五 22:00。感谢您的使用。】',
+      '“续座到期了。”饮水机说，“恭喜你撑过期末周。”',
+      '我看着它，忽然觉得它有点可爱。……只有一点点。',
+      '没过多久，桃和凛一前一后地来了。桃把手里的奶茶放在我面前，手指在杯壁上轻轻敲了两下；凛在我另一边坐下，把耳机放在桌上，没有戴。',
+      '三个人一时都没有说话。',
+      '“小雪学姐。”桃先开口，声音很轻，却没有躲开我的眼睛，“我昨天说的话，你现在……可以回答我吗？”',
+      '“我也有话要说。”凛说，“不过，按先来后到。”',
+      '“九条学姐，这种时候还要排队吗？”',
+      '“要。”',
+      '我被夹在中间，感觉自己像期末周的最后一道选择题。选 A 还是选 B？还是……',
+      '我低下头，发现自己的手指正无意识地抠着书签的边角。',
+    ],
+    choices: [
+      {
+        text: '“我……想和凛学姐在一起。”',
+        requires: { aff: { rin: LIMITS.routeAff }, flags: ['rin_truth'] },
+        showLocked: true,
+        to: 'end_rin',
+      },
+      {
+        text: '“我……想和桃学妹在一起。”',
+        requires: { aff: { momo: LIMITS.routeAff }, flags: ['momo_truth'] },
+        showLocked: true,
+        to: 'end_momo',
+      },
+      {
+        text: '“我谁也不想放开。”',
+        requires: {
+          aff: { rin: LIMITS.trueAff, momo: LIMITS.trueAff },
+          minStudy: LIMITS.trueStudy,
+          minHappy: LIMITS.trueHappy,
+          flags: ['bond3', 'rin_truth', 'momo_truth'],
+        },
+        showLocked: true,
+        to: 'd5_true_lead',
+      },
+      {
+        text: '（小声）饮水机，你觉得我该怎么办？',
+        requires: { aff: { dispenser: LIMITS.dispenserAff } },
+        showLocked: true,
+        to: 'd5_ask_water',
+      },
+      {
+        text: '“……对不起，我还没准备好。”',
+        to: 'end_normal',
+      },
+    ],
+  },
+
+  d5_true_lead: {
+    chapter: '周五 · 20:00',
+    title: '三个人的答案',
+    text: [
+      '“我谁也不想放开。”',
+      '我说完，自己先愣住了。桃和凛也同时看向我。',
+      '“我、我不是那个意思……不对，我就是那个意思。”我深吸一口气，感觉自己的脸烫得能煮鸡蛋，“我喜欢和凛学姐一起打游戏，也喜欢桃学妹每天带来的奶茶。我不想让任何一个人难过。”',
+      '“所以呢？”凛问。她的声音很稳，但指尖捏着耳机线，出卖了她。',
+      '“所以……”我攥紧了手里的猫猫书签，“我想把话说清楚。哪怕很怂，哪怕说得乱七八糟。”',
+    ],
+    choices: [
+      {
+        text: '把真心话说出口。',
+        check: {
+          attr: 'courage',
+          difficulty: 50,
+          success: 'end_true',
+          fail: 'd5_true_fail',
+        },
+      },
+    ],
+  },
+
+  d5_true_fail: {
+    chapter: '周五 · 20:02',
+    title: '卡壳',
+    text: [
+      '“我想……我想和你们……那个……”',
+      '我卡壳了。明明在心里排练过一万遍的话，到了嘴边全变成了乱码。',
+      '桃没忍住，轻轻笑了一声。凛叹了口气，把耳机线从我手里抽出来，绕在手指上，又递回给我一端。',
+      '“慢慢说。”凛说。',
+      '“我们不着急。”桃握住我另一边的手。',
+      '两只手都很暖。我深吸一口气，觉得这次应该可以了。',
+    ],
+    choices: [
+      { text: '再试一次。', to: 'd5_true_lead' },
+    ],
+  },
+
+  d5_ask_water: {
+    chapter: '周五 · 19:05',
+    title: '本机的建议',
+    text: [
+      '我压低声音：“饮水机，你觉得我该怎么办？”',
+      '饮水机沉默了一会儿，仿佛在加载什么不得了的程序。',
+      '“本机分析了一下。”它说，“根据本机观察，这五天你和本机聊了不少。本机认为，你对本机的好感度已经超过了安全阈值。”',
+      '“我没在问这个。”',
+      '“本机知道。但本机只是一台饮水机，不懂人类的感情。”它顿了顿，“不过，本机可以给你一个不负责任的建议：如果你实在选不出来，也可以都不选。”',
+      '“都不选？”',
+      '“嗯。比如，选本机。本机可以当你的一日限定伴侣。服务内容包括：出热水、陪你自习、听你吐槽，以及在你打游戏的时候保持安静。”',
+      '我沉默了。原因不是因为觉得离谱，而是因为我居然认真考虑了一秒。',
+    ],
+    choices: [
+      { text: '“……行吧，试试看。”', to: 'end_easter' },
+      { text: '“本机，你正经一点。”', to: 'd5_after_exam' },
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 结局正文（v2 文风版）
+// ============================================================
+
+Object.assign(STORY.scenes, {
+  end_normal: {
+    ending: 'normal',
+    text: [
+      '最后，我还是没有把话说出口。',
+      '“对不起。”我说，“我还没准备好。先把期末过完吧……下学期再说，可以吗？”',
+      '桃和凛安静了一会儿，然后同时笑了。',
+      '“好。”桃说，“那下学期，我可要更早开始‘偶遇’了。”',
+      '“我下学期还会来图书馆打游戏。”凛把耳机戴上，“位置给你留着。”',
+      '我不知道她们到底是在等我，还是在给我留时间。但当我走出图书馆的时候，手机里多了一条新消息。',
+      '【您的好友“桃学妹”邀请您加入群聊“四楼靠窗第三张桌子”。】\n群成员：七濑小雪、叶月桃、九条凛。',
+      '我盯着屏幕看了几秒，把群聊置顶了。',
+      '期末周结束了。',
+      '那天晚上我失眠到凌晨两点。不过这一次，不是因为打游戏。',
+    ],
+  },
+
+  end_rin: {
+    ending: 'rin',
+    text: [
+      '“我……想和凛学姐在一起。”',
+      '桃愣了一下，然后低头笑了。我正想说什么，她却先摇了摇头：“不用道歉。学姐已经很认真了。”',
+      '“……”',
+      '“我输啦。”她说得很轻，却没有哭，“不过，我可不是会轻易放弃的人。以后我还会继续带奶茶来的。”',
+      '我被她看得心里发酸，千言万语堵在喉咙口。',
+      '“走吧。”凛站起来，自然地把手伸向我，“有些话，不用一次说完。”',
+      '我把手放上去。她的手很暖。',
+      '“对了。”她补了一句，“小时候你说过，以后要在图书馆一起学习。现在还算数吗？”',
+      '“算数。”',
+      '“那……一起打游戏呢？”',
+      '“也、也算。”',
+      '她笑了，像窗外刚亮起的路灯。',
+      '后来，四楼靠窗第三张桌子边，总能看到两个人：一个在复习，一个在打游戏。偶尔，考完试的桃还会带着奶茶来“偶遇”。',
+      '凛学姐没有赶她走。我也没有。',
+    ],
+  },
+
+  end_momo: {
+    ending: 'momo',
+    text: [
+      '“我……想和桃学妹在一起。”',
+      '桃的眼睛一下子亮了，亮得我有点不敢看。凛在旁边安静地站了一会儿，然后轻轻“嗯”了一声。',
+      '“恭喜。”她说，“她要是欺负你，可以来找我。”',
+      '“我才不会欺负小雪学姐！”桃立刻抗议，说完自己又红了脸，“那、那学姐，我们现在算是在一起了吗？”',
+      '“……算吧。”我说。',
+      '“那我可以继续每天带奶茶吗？”',
+      '“可以。”',
+      '“可以继续占座位吗？”',
+      '“可以。”',
+      '“可以天天说喜欢学姐吗？”',
+      '“……这个，小点声。”',
+      '她笑得眼睛弯弯的，扑过来抱住了我的胳膊。饮水机在旁边“咕嘟”了一声：“本机建议你们别在饮水机前拥抱。本机只是台饮水机，不是背景板。”',
+      '后来，桃的“偶遇”终于不用再假装了。她每天理直气壮地坐在我旁边，把奶茶推到我手边，顺便把凛学姐的“游戏时间”悄悄挤掉了一半。',
+      '凛对此的评价是：“幼稚。”',
+      '然后第二天，她带了一副双人游戏手柄来。',
+      '桃问她是不是终于肯带自己玩了。凛想了想，说：“看你表现。”',
+      '我坐在中间，低头吸了一口奶茶，决定不参与这场讨论。',
+    ],
+  },
+
+  end_true: {
+    ending: 'true',
+    text: [
+      '“我想和你们两个人一起。”',
+      '我一口气把话说完。图书馆里安静得能听见饮水机的电流声。',
+      '“我、我不是想选出一个最喜欢的。”我盯着桌上的书签，尽量不让自己的声音发抖，“我是不想把你们中的任何一个推开。听起来很贪心，也很奇怪，我知道。但如果可以的话，我想试试——三个人一起。”',
+      '桃和凛都愣住了。',
+      '最先开口的是凛。“……你认真的？”',
+      '“嗯。”',
+      '“你知道这意味着什么吧。”',
+      '“意味着以后打游戏要带两个人。吃饭要订三个人的位置。还有……”我深吸一口气，“以后不能再让我一个人怂。”',
+      '桃看着我，又看了看凛，忽然“噗”地笑了出来。',
+      '“我、我原本以为我要和九条学姐争到毕业呢。”她抹了抹眼角，“如果是这样的话……好像有点不甘心，又好像……可以接受。”',
+      '凛沉默了几秒，把耳机线在我手腕上绕了一圈，又绕了绕她自己那一端：“我没意见。不过，先观察期三个月。”',
+      '“那我也要观察期！”桃立刻说。',
+      '“你刚才不是已经接受了吗。”',
+      '“我改主意了！”',
+      '我看着她们俩，忍不住笑出了声。',
+      '闭馆音乐在这一刻响起。饮水机郑重地宣布：“本机已记录：四楼靠窗第三张桌子，自今日起由三人联合预约。续座费：一杯热水，三个人分。”',
+      '那天晚上，我们并肩走出图书馆。桃挽着我的左边，凛走在我右边，手很自然地牵住了我另一边。谁都没有先松开。',
+      '我原本以为三个人一起走路会很挤。实际上也确实很挤，但我没有说。',
+      '后来的期末周，四楼靠窗第三张桌子边总是放着三杯奶茶、一台游戏机、一摞复习资料，还有一台偶尔吐槽的饮水机。',
+      '再后来，有人问我们三个是什么关系。',
+      '我们对视了一眼，异口同声地说：“期末周限定。”',
+      '顿了顿，又补了一句：“不过，续座了。”',
+    ],
+  },
+
+  end_bad: {
+    ending: 'bad',
+    text: [
+      '交卷铃响的时候，我有一种不祥的预感。',
+      '试卷上的题我都见过——在书里，在我决定“明天再看”的那几页里。',
+      '成绩出来那天，我收到了补考通知。桃第一时间带着奶茶出现在我面前，凛则把一本《如何三天内不挂科》拍在了桌上——这次是真的馆藏书。',
+      '“别难过。”桃说，“下学期的图书馆，我也在。学姐可以继续来。”',
+      '“我也在。”凛说，“补考复习，我陪你。”',
+      '我看看她们，又看看手里那张补考通知，忽然觉得，好像也不是完全没救了。',
+      '“不过，下学期别坐我旁边打游戏。”凛补充道，“我负责监督。”',
+      '“我负责奶茶！”桃举手。',
+      '饮水机在旁边“咕嘟”了一声：“本机已为您自动续座至下学期。续订费：一杯热水。请务必按时还清。”',
+      '我捏着补考通知，深深叹了口气。',
+      '——好吧。下学期，一定。',
+    ],
+  },
+
+  end_easter: {
+    ending: 'easter',
+    text: [
+      '“那……试试看？”',
+      '“好的。本机郑重声明：本服务不包含恋爱关系，不包含电费，不包含可能产生的任何感情纠纷。”',
+      '“……”',
+      '“但本机可以记得你每天几点来、喜欢喝什么温度的水、打游戏时会不会皱眉头。”',
+      '“这算什么？”',
+      '“算本机的极限了。”饮水机“咕嘟”了一声，“本机只是台饮水机。”',
+      '后来，桃和凛听说这件事后，一起盯着饮水机看了很久。',
+      '“小雪学姐。”桃笑着说，“你选了一台饮水机。”',
+      '“至少它不会吃醋。”我说。',
+      '饮水机发出“叮”的一声：“本机检测到三个人类少女的嫉妒。本机保持中立。”',
+      '凛把耳机戴上，叹了口气：“下次抽卡，还是我带她吧。”',
+      '这大概是我人生中最离谱的一段“恋爱”了。',
+      '但说真的——至少它会记得给我留一杯热水。',
+    ],
+  },
+});
+
+</script>
+  <script>
+'use strict';
+
+// ============================================================
+// 《闭馆前的最后一局》游戏引擎
+// 负责：故事推进、骰子判定、两格时间分配、数值、存档、结局收集
+// ============================================================
+
+(() => {
+  // ---------- 页面元素 ----------
+  const stage = document.getElementById('stage');
+  const sidebarContent = document.getElementById('sidebarContent');
+  const endingCountEl = document.getElementById('endingCount');
+  const btnHowto = document.getElementById('btn-howto');
+  const btnEndings = document.getElementById('btn-endings');
+  const btnRestart = document.getElementById('btn-restart');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  // ---------- 显示用文字 ----------
+  const ATTR_LABELS = { stamina: '体力', brain: '脑洞', social: '社交', courage: '胆量' };
+  const ATTR_DESCS = {
+    stamina: '撑住熬夜和长时间学习',
+    brain: '学习、谜题和游戏操作',
+    social: '沟通、应付管理员和化解修罗场',
+    courage: '面对怪谈、说出真心话',
+  };
+  const AFF_LABELS = { rin: '九条凛', momo: '叶月桃', dispenser: '饮水机' };
+  const FLAG_LABELS = {
+    bond3: '三人羁绊（三个人一起做成一件事）',
+    rin_truth: '凛的旧书签线索',
+    momo_truth: '桃的心意',
+    five_floor_done: '完成五楼支线',
+  };
+  const FLAG_FLASH = {
+    bond3: '✨ 三人羁绊已建立',
+    five_floor_done: '🚪 五楼支线完成：后日谈已解锁',
+  };
+  const OUTCOME_CLASS = {
+    '大成功': 'crit-success',
+    '成功': 'success',
+    '失败': 'fail',
+    '大失败': 'crit-fail',
+  };
+
+  // ---------- 存档 key ----------
+  const SAVE_KEY = 'closing-time-save-v1';
+  const ENDING_KEY = 'closing-time-endings-v1';
+  const SAVE_VERSION = 1;
+  const ENDING_ORDER = ['normal', 'rin', 'momo', 'true', 'bad', 'easter', 'side_epilogue'];
+
+  // ---------- 运行时状态 ----------
+  let state = null;
+  let unlockedEndings = new Set();
+  let allocSelected = [];
+  let currentAllocSlots = 2;
+
+  // ============================================================
+  // 小工具
+  // ============================================================
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+  }
+
+  function clampNumber(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function signed(value) {
+    return value > 0 ? '+' + value : String(value);
+  }
+
+  function readStorage(key) {
+    try {
+      if (!window.localStorage) return null;
+      return window.localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      if (!window.localStorage) return;
+      window.localStorage.setItem(key, value);
+    } catch (err) {
+      // 本地存储不可用时仍可继续游戏，只是不会保存
+    }
+  }
+
+  function removeStorage(key) {
+    try {
+      if (!window.localStorage) return;
+      window.localStorage.removeItem(key);
+    } catch (err) {
+      // 忽略
+    }
+  }
+
+  function scrollToTopIfNeeded() {
+    try {
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (y > 0 && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch (err) {
+      // 忽略
+    }
+  }
+
+  // ============================================================
+  // 状态与效果
+  // ============================================================
+
+  function freshState() {
+    const s = JSON.parse(JSON.stringify(START_STATE));
+    s.sceneId = STORY.start;
+    s.items = [];
+    s.flags = [];
+    s.diceLog = [];
+    s.flash = [];
+    s.lastRoll = null;
+    return s;
+  }
+
+  function normalizeState(raw) {
+    const base = freshState();
+    const s = Object.assign({}, base, raw || {});
+    s.attrs = Object.assign({}, base.attrs, (raw && raw.attrs) || {});
+    s.aff = Object.assign({}, base.aff, (raw && raw.aff) || {});
+    if (!Array.isArray(s.items)) s.items = [];
+    if (!Array.isArray(s.flags)) s.flags = [];
+    if (!Array.isArray(s.diceLog)) s.diceLog = [];
+    if (!Array.isArray(s.flash)) s.flash = [];
+    if (s.lastRoll === undefined) s.lastRoll = null;
+    if (!s.sceneId || !STORY.scenes[s.sceneId]) s.sceneId = STORY.start;
+    return s;
+  }
+
+  // 应用一组数值变化，并返回给玩家看的提示文字
+  function applyEffects(effect) {
+    const lines = [];
+    if (!effect || !state) return lines;
+
+    if (effect.study) {
+      state.study = clampNumber(state.study + effect.study, 0, 100);
+      lines.push('学力 ' + signed(effect.study));
+    }
+    if (effect.happy) {
+      state.happy = clampNumber(state.happy + effect.happy, 0, 100);
+      lines.push('快乐值 ' + signed(effect.happy));
+    }
+    if (effect.attrs) {
+      Object.keys(effect.attrs).forEach((key) => {
+        const delta = effect.attrs[key];
+        if (!delta) return;
+        state.attrs[key] = clampNumber((state.attrs[key] || 0) + delta, 0, 99);
+        lines.push((ATTR_LABELS[key] || key) + ' ' + signed(delta));
+      });
+    }
+    if (effect.aff) {
+      Object.keys(effect.aff).forEach((key) => {
+        const delta = effect.aff[key];
+        if (!delta) return;
+        state.aff[key] = clampNumber((state.aff[key] || 0) + delta, 0, 100);
+        lines.push((AFF_LABELS[key] || key) + '好感 ' + signed(delta));
+      });
+    }
+    if (effect.items) {
+      effect.items.forEach((id) => {
+        if (!ITEMS[id] || state.items.indexOf(id) !== -1) return;
+        state.items.push(id);
+        lines.push('获得道具：' + ITEMS[id].emoji + ' ' + ITEMS[id].name);
+      });
+    }
+    if (effect.flags) {
+      effect.flags.forEach((flag) => {
+        if (state.flags.indexOf(flag) !== -1) return;
+        state.flags.push(flag);
+        if (FLAG_FLASH[flag]) lines.push(FLAG_FLASH[flag]);
+      });
+    }
+    return lines;
+  }
+
+  function itemBonusFor(attr) {
+    let total = 0;
+    state.items.forEach((id) => {
+      const item = ITEMS[id];
+      if (item && item.bonus && item.bonus.attr === attr) total += item.bonus.value;
+    });
+    return total;
+  }
+
+  // ---------- 条件检查 ----------
+
+  function meetsRequirements(req, s) {
+    if (!req) return true;
+    if (req.aff) {
+      for (const key of Object.keys(req.aff)) {
+        if ((s.aff[key] || 0) < req.aff[key]) return false;
+      }
+    }
+    if (typeof req.minStudy === 'number' && s.study < req.minStudy) return false;
+    if (typeof req.minHappy === 'number' && s.happy < req.minHappy) return false;
+    if (req.flags) {
+      for (const flag of req.flags) {
+        if (s.flags.indexOf(flag) === -1) return false;
+      }
+    }
+    if (req.items) {
+      for (const id of req.items) {
+        if (s.items.indexOf(id) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  function unmetRequirements(req, s) {
+    const hints = [];
+    if (!req) return hints;
+    if (req.aff) {
+      for (const key of Object.keys(req.aff)) {
+        if ((s.aff[key] || 0) < req.aff[key]) {
+          hints.push((AFF_LABELS[key] || key) + '的好感（需 ' + req.aff[key] + '）');
+        }
+      }
+    }
+    if (typeof req.minStudy === 'number' && s.study < req.minStudy) {
+      hints.push('学力（需 ' + req.minStudy + '）');
+    }
+    if (typeof req.minHappy === 'number' && s.happy < req.minHappy) {
+      hints.push('快乐值（需 ' + req.minHappy + '）');
+    }
+    if (req.flags) {
+      for (const flag of req.flags) {
+        if (s.flags.indexOf(flag) === -1) hints.push(FLAG_LABELS[flag] || flag);
+      }
+    }
+    if (req.items) {
+      for (const id of req.items) {
+        if (s.items.indexOf(id) === -1) hints.push('道具：' + (ITEMS[id] ? ITEMS[id].name : id));
+      }
+    }
+    return hints;
+  }
+
+  // ============================================================
+  // 结局收集（跨存档保存）
+  // ============================================================
+
+  function loadEndings() {
+    unlockedEndings = new Set();
+    const raw = readStorage(ENDING_KEY);
+    if (!raw) return;
+    try {
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      arr.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(ENDINGS, key)) unlockedEndings.add(key);
+      });
+    } catch (err) {
+      // 损坏的数据直接忽略
+    }
+  }
+
+  function saveEndings() {
+    writeStorage(ENDING_KEY, JSON.stringify(Array.from(unlockedEndings)));
+  }
+
+  function updateEndingCount() {
+    if (!endingCountEl) return;
+    endingCountEl.textContent = unlockedEndings.size + '/' + ENDING_ORDER.length;
+  }
+
+  function unlockEnding(key) {
+    if (!Object.prototype.hasOwnProperty.call(ENDINGS, key)) return;
+    if (unlockedEndings.has(key)) return;
+    unlockedEndings.add(key);
+    saveEndings();
+    updateEndingCount();
+  }
+
+  // ============================================================
+  // 当前这一局的存档
+  // ============================================================
+
+  function saveRun() {
+    if (!state) return;
+    writeStorage(SAVE_KEY, JSON.stringify({ version: SAVE_VERSION, state }));
+  }
+
+  function clearRun() {
+    removeStorage(SAVE_KEY);
+  }
+
+  function loadSavedState() {
+    const raw = readStorage(SAVE_KEY);
+    if (!raw) return null;
+    try {
+      const data = JSON.parse(raw);
+      if (!data || data.version !== SAVE_VERSION || !data.state) return null;
+      const saved = normalizeState(data.state);
+      return saved;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // ============================================================
+  // 骰子
+  // ============================================================
+
+  function dayLabelOfScene(scene) {
+    const chapter = scene && scene.chapter ? scene.chapter : '';
+    const part = chapter.split('·')[0].trim();
+    return part || '本日';
+  }
+
+  function performRoll(check) {
+    const scene = STORY.scenes[state.sceneId];
+    const attrValue = state.attrs[check.attr] || 0;
+    const itemBonus = itemBonusFor(check.attr);
+    const roll = Math.floor(Math.random() * 100) + 1;
+    const total = roll + attrValue + itemBonus;
+
+    let outcome;
+    let target;
+    if (roll <= 5) {
+      outcome = '大失败';
+      target = check.critFail || check.fail;
+    } else if (roll >= 96) {
+      outcome = '大成功';
+      target = check.critSuccess || check.success;
+    } else if (total >= check.difficulty) {
+      outcome = '成功';
+      target = check.success;
+    } else {
+      outcome = '失败';
+      target = check.fail;
+    }
+
+    const record = {
+      attr: check.attr,
+      roll,
+      attrValue,
+      itemBonus,
+      total,
+      difficulty: check.difficulty,
+      outcome,
+      target,
+      day: dayLabelOfScene(scene),
+    };
+
+    state.diceLog.push(record);
+    if (state.diceLog.length > 30) state.diceLog.splice(0, state.diceLog.length - 30);
+    return record;
+  }
+
+  // ============================================================
+  // 场景推进
+  // ============================================================
+
+  function resolveTarget(target) {
+    if (typeof target === 'function') return target(state);
+    return target;
+  }
+
+  function navigate(sceneId, options) {
+    const opts = options || {};
+    const scene = STORY.scenes[sceneId];
+    if (!scene) {
+      console.error('未知场景：', sceneId);
+      return;
+    }
+
+    const applyEnter = opts.applyEnter !== false;
+    state.sceneId = sceneId;
+    allocSelected = [];
+
+    let flash = Array.isArray(opts.flash) ? opts.flash.slice() : [];
+    if (applyEnter && scene.onEnter) {
+      flash = flash.concat(applyEffects(scene.onEnter));
+    }
+    state.flash = flash;
+    state.lastRoll = opts.roll || null;
+
+    if (scene.ending) unlockEnding(scene.ending);
+    if (state.flags.indexOf('five_floor_done') !== -1) unlockEnding('side_epilogue');
+
+    saveRun();
+    renderScene();
+    renderSidebar();
+    scrollToTopIfNeeded();
+  }
+
+  function handleChoice(choice) {
+    if (!choice) return;
+    if (!meetsRequirements(choice.requires, state)) return;
+
+    if (choice.check) {
+      const record = performRoll(choice.check);
+      navigate(record.target, { roll: record });
+    } else {
+      const target = resolveTarget(choice.to);
+      navigate(target);
+    }
+  }
+
+  function confirmAllocation(scene, selectedIds) {
+    const alloc = scene && scene.alloc;
+    if (!alloc) return false;
+
+    const slots = alloc.slots || 2;
+    const ids = Array.from(new Set(selectedIds || []));
+    if (ids.length !== slots) return false;
+
+    const options = ids.map((id) => alloc.options.find((option) => option.id === id));
+    if (options.some((option) => !option)) return false;
+
+    const flash = [];
+    options.forEach((option) => {
+      const lines = applyEffects(option.effect || {});
+      if (option.result) {
+        flash.push(option.result);
+      } else if (lines.length) {
+        flash.push(option.label + '：' + lines.join(' · '));
+      }
+    });
+
+    allocSelected = [];
+    navigate(alloc.next, { flash });
+    return true;
+  }
+
+  // ============================================================
+  // 结算框
+  // ============================================================
+
+  function renderRollBanner(record) {
+    const cls = OUTCOME_CLASS[record.outcome] || 'success';
+    const icon = record.outcome === '大成功' ? '🎉 ' : record.outcome === '大失败' ? '💥 ' : '';
+    const attrLabel = ATTR_LABELS[record.attr] || record.attr;
+    const rawNote = (record.outcome === '大成功' || record.outcome === '大失败') ? ' · 骰点原始值触发' : '';
+
+    return '<div class="dice-banner ' + cls + '">' +
+      '<div class="die" aria-hidden="true">' + record.roll + '</div>' +
+      '<div class="dice-info">' +
+        '<div class="dice-formula">1d100 = ' + record.roll +
+          '<span>+ ' + esc(attrLabel) + ' ' + record.attrValue + '</span>' +
+          (record.itemBonus ? '<span>+ 道具 ' + record.itemBonus + '</span>' : '') +
+        '</div>' +
+        '<div class="dice-line">合计 <b>' + record.total + '</b> ／ 难度 ' + record.difficulty + rawNote + '</div>' +
+      '</div>' +
+      '<div class="dice-outcome">' + icon + esc(record.outcome) + '</div>' +
+    '</div>';
+  }
+
+  function renderFlash(lines) {
+    if (!lines || !lines.length) return '';
+    return '<div class="flash-box">' +
+      '<div class="flash-title">✨ 变化</div>' +
+      lines.map((line) => '<div>' + esc(line) + '</div>').join('') +
+    '</div>';
+  }
+
+  // ============================================================
+  // 场景渲染
+  // ============================================================
+
+  function paragraphs(text) {
+    const arr = Array.isArray(text) ? text : String(text || '').split(/\n{2,}/);
+    return arr.map((p) => '<p>' + esc(p) + '</p>').join('');
+  }
+
+  function renderChoices(scene) {
+    const parts = ['<div class="choices">'];
+
+    scene.choices.forEach((choice, index) => {
+      const ok = meetsRequirements(choice.requires, state);
+      if (!ok && !choice.showLocked) return;
+
+      if (!ok) {
+        const hints = unmetRequirements(choice.requires, state);
+        parts.push(
+          '<button class="choice locked" type="button" disabled data-role="choice" data-choice-index="' + index + '">' +
+            '<span class="choice-arrow">🔒</span>' +
+            '<span class="choice-body">' +
+              '<span class="choice-text">' + esc(choice.text) + '</span>' +
+              '<span class="choice-lock">还差：' + esc(hints.join('、') || '条件未满足') + '</span>' +
+            '</span>' +
+          '</button>'
+        );
+        return;
+      }
+
+      let tag = '';
+      if (choice.check) {
+        const attr = choice.check.attr;
+        const base = state.attrs[attr] || 0;
+        const bonus = itemBonusFor(attr);
+        tag = '<span class="choice-tag">🎲 ' + esc(ATTR_LABELS[attr] || attr) + ' ' + base +
+          (bonus ? ' + 道具 ' + bonus : '') + ' ｜ 难度 ' + choice.check.difficulty + '</span>';
+      }
+
+      parts.push(
+        '<button class="choice" type="button" data-role="choice" data-choice-index="' + index + '">' +
+          '<span class="choice-arrow">▸</span>' +
+          '<span class="choice-body">' +
+            '<span class="choice-text">' + esc(choice.text) + '</span>' +
+            tag +
+          '</span>' +
+        '</button>'
+      );
+    });
+
+    parts.push('</div>');
+    return parts.join('');
+  }
+
+  function renderAllocation(scene) {
+    const alloc = scene.alloc;
+    const slots = alloc.slots || 2;
+    currentAllocSlots = slots;
+
+    const cards = alloc.options.map((option) => {
+      const selected = allocSelected.indexOf(option.id) !== -1;
+      return '<button class="alloc-card' + (selected ? ' selected' : '') + '" type="button" ' +
+        'data-role="alloc" data-opt="' + esc(option.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+          '<span class="alloc-check" aria-hidden="true">✓</span>' +
+          '<span class="alloc-head"><span class="alloc-emoji" aria-hidden="true">' + esc(option.emoji) + '</span><span>' + esc(option.label) + '</span></span>' +
+          '<span class="alloc-desc">' + esc(option.desc) + '</span>' +
+          '<span class="alloc-effect">' + esc(option.effectText) + '</span>' +
+        '</button>';
+    }).join('');
+
+    return '<div class="alloc-grid">' + cards + '</div>' +
+      '<div class="alloc-footer">' +
+        '<span class="alloc-counter">已选 ' + allocSelected.length + ' / ' + slots + '</span>' +
+        '<button class="btn-primary" type="button" data-role="alloc-confirm"' + (allocSelected.length === slots ? '' : ' disabled') + '>开始这两格时间</button>' +
+      '</div>';
+  }
+
+  function renderEndingActions() {
+    const hasSide = state.flags.indexOf('five_floor_done') !== -1;
+    let html = '<div class="ending-actions">' +
+      '<button class="btn-primary" type="button" data-action="restart">再来一局</button>' +
+      '<button class="btn-secondary" type="button" data-action="endings">结局收集</button>';
+    if (hasSide) {
+      html += '<button class="btn-secondary" type="button" data-action="epilogue">📖 支线后日谈：五楼休馆日</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderScene() {
+    if (!stage) return;
+    const scene = STORY.scenes[state.sceneId];
+    if (!scene) {
+      stage.innerHTML = '<p>找不到场景……请点“重新开始”。</p>';
+      return;
+    }
+
+    const parts = [];
+
+    if (scene.ending) {
+      const ending = ENDINGS[scene.ending] || { name: '结局', kicker: '结局', icon: '✨', desc: '' };
+      parts.push(
+        '<div class="ending-head">' +
+          '<span class="ending-stamp">ENDING</span>' +
+          '<div class="ending-icon" aria-hidden="true">' + esc(ending.icon) + '</div>' +
+          '<div class="ending-kicker">' + esc(ending.kicker) + '</div>' +
+          '<h2 class="ending-name">' + esc(ending.name) + '</h2>' +
+          (ending.desc ? '<p class="ending-note">' + esc(ending.desc) + '</p>' : '') +
+        '</div>'
+      );
+    } else {
+      parts.push('<div class="scene-meta">' + esc(scene.chapter || '') + '</div>');
+      if (scene.title) parts.push('<h2 class="scene-title">' + esc(scene.title) + '</h2>');
+    }
+
+    if (state.lastRoll) parts.push(renderRollBanner(state.lastRoll));
+    parts.push(renderFlash(state.flash));
+    parts.push('<div class="scene-text">' + paragraphs(scene.text) + '</div>');
+
+    if (scene.ending) {
+      parts.push(renderEndingActions());
+    } else if (scene.alloc) {
+      parts.push(renderAllocation(scene));
+    } else if (scene.choices) {
+      parts.push(renderChoices(scene));
+    }
+
+    stage.innerHTML = parts.join('');
+    renderSidebar();
+  }
+
+  // ============================================================
+  // 侧边栏
+  // ============================================================
+
+  function renderSidebar() {
+    if (!sidebarContent || !state) return;
+
+    const studyPct = clampNumber(state.study, 0, 100);
+    const happyPct = clampNumber(state.happy, 0, 100);
+
+    const attrHtml = Object.keys(ATTR_LABELS).map((key) =>
+      '<div class="attr-box" title="' + esc(ATTR_DESCS[key]) + '">' +
+        '<span>' + esc(ATTR_LABELS[key]) + '</span>' +
+        '<b>' + (state.attrs[key] || 0) + '</b>' +
+      '</div>'
+    ).join('');
+
+    const relHtml = ['rin', 'momo', 'dispenser'].map((key) => {
+      const value = state.aff[key] || 0;
+      return '<div class="rel-row" title="' + esc(AFF_LABELS[key]) + '的好感">' +
+        '<span class="rel-name">' + esc(AFF_LABELS[key]) + '</span>' +
+        '<span class="rel-bar"><span class="rel-fill ' + key + '" style="width:' + clampNumber(value, 0, 100) + '%"></span></span>' +
+        '<span class="rel-value">' + value + '</span>' +
+      '</div>';
+    }).join('');
+
+    const itemsHtml = state.items.length
+      ? '<div class="item-list">' + state.items.map((id) => {
+          const item = ITEMS[id];
+          if (!item) return '';
+          const bonusText = item.bonus
+            ? (ATTR_LABELS[item.bonus.attr] || item.bonus.attr) + ' +' + item.bonus.value
+            : '关键物品';
+          return '<div class="item">' +
+            '<span class="item-emoji" aria-hidden="true">' + esc(item.emoji) + '</span>' +
+            '<div>' +
+              '<div class="item-name">' + esc(item.name) + '<span class="item-bonus">' + esc(bonusText) + '</span></div>' +
+              '<div class="item-desc">' + esc(item.desc) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '<div class="empty-note">背包空空，只有手机和一点点期末焦虑。</div>';
+
+    const entries = state.diceLog.slice(-5).reverse();
+    const diceHtml = entries.length
+      ? '<div class="dice-log">' + entries.map((record) => {
+          const cls = OUTCOME_CLASS[record.outcome] || 'success';
+          const attrLabel = ATTR_LABELS[record.attr] || record.attr;
+          const bonus = record.itemBonus ? '+' + record.itemBonus : '';
+          const detail = attrLabel + ' ' + record.roll + '+' + record.attrValue + bonus + '=' + record.total + ' / ' + record.difficulty;
+          const full = '1d100=' + record.roll + ' + ' + attrLabel + ' ' + record.attrValue +
+            (record.itemBonus ? ' + 道具 ' + record.itemBonus : '') +
+            ' = ' + record.total + '，难度 ' + record.difficulty + '，' + record.outcome;
+          return '<div class="dice-entry" title="' + esc(full) + '">' +
+            '<span class="day">' + esc(record.day || '') + '</span>' +
+            '<span class="detail">' + esc(detail) + '</span>' +
+            '<span class="out outcome-' + cls + '">' + esc(record.outcome) + '</span>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '<div class="empty-note">还没有进行过判定。</div>';
+
+    const epilogueCard = state.flags.indexOf('five_floor_done') !== -1
+      ? '<section class="side-card">' +
+          '<h2>支线后日谈</h2>' +
+          '<button class="ghost-btn side-btn" type="button" data-action="epilogue">📖 阅读：五楼休馆日</button>' +
+        '</section>'
+      : '';
+
+    sidebarContent.innerHTML =
+      '<section class="side-card">' +
+        '<h2>期末生存状态</h2>' +
+        '<div class="meter">' +
+          '<div class="meter-head"><span class="meter-name">📖 学力</span><span class="meter-value">' + state.study + ' / 100</span></div>' +
+          '<div class="bar">' +
+            '<div class="bar-fill study" style="width:' + studyPct + '%"></div>' +
+            '<span class="bar-tick" style="left:' + LIMITS.passStudy + '%"></span>' +
+            '<span class="bar-tick" style="left:' + LIMITS.trueStudy + '%"></span>' +
+          '</div>' +
+          '<div class="meter-note">及格 ' + LIMITS.passStudy + ' ｜ 真结局 ' + LIMITS.trueStudy + '</div>' +
+        '</div>' +
+        '<div class="meter">' +
+          '<div class="meter-head"><span class="meter-name">🎮 快乐值</span><span class="meter-value">' + state.happy + ' / 100</span></div>' +
+          '<div class="bar">' +
+            '<div class="bar-fill happy" style="width:' + happyPct + '%"></div>' +
+            '<span class="bar-tick" style="left:' + LIMITS.trueHappy + '%"></span>' +
+          '</div>' +
+          '<div class="meter-note">真结局 ' + LIMITS.trueHappy + '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="side-card">' +
+        '<h2>能力</h2>' +
+        '<div class="attr-grid">' + attrHtml + '</div>' +
+      '</section>' +
+      '<section class="side-card">' +
+        '<h2>关系</h2>' +
+        '<div class="rel-list">' + relHtml + '</div>' +
+      '</section>' +
+      '<section class="side-card">' +
+        '<h2>背包</h2>' +
+        itemsHtml +
+      '</section>' +
+      '<section class="side-card">' +
+        '<h2>骰点记录</h2>' +
+        diceHtml +
+      '</section>' +
+      epilogueCard;
+  }
+
+  // ============================================================
+  // 弹窗
+  // ============================================================
+
+  function openModal(title, html) {
+    if (!modal) return;
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modalBody.innerHTML = '';
+  }
+
+  function showHowto() {
+    const html = '<div class="howto">' +
+      '<h4>主角是谁</h4>' +
+      '<p>主角是七濑小雪，一个期末周才来图书馆的胆小鬼兼游戏宅。眼前有两件事在拉扯：再玩一局，还是再看一页。图书馆里还有经常来玩手机的酷姐九条凛、每天精准“偶遇”的学妹叶月桃，以及一台会说话的饮水机。整个故事以她的第一人称展开。</p>' +
+      '<h4>每天怎么玩</h4>' +
+      '<ul>' +
+        '<li>每天在图书馆坐定后，会出现“两格时间”：从复习、玩手机、找凛学姐、找桃学妹、和饮水机聊天里选择两项。</li>' +
+        '<li>选择会改变学力、快乐值和好感，之后进入当天的主要剧情。</li>' +
+        '<li>部分行动会触发判定；最后根据你的数值和选择进入不同结局。</li>' +
+      '</ul>' +
+      '<h4>骰子判定</h4>' +
+      '<ul>' +
+        '<li>掷 <span class="kw">1d100</span>，加上对应属性（体力 / 脑洞 / 社交 / 胆量）和道具加成，达到难度就算成功。</li>' +
+        '<li>骰点原始值 <span class="kw">1–5</span> 是大失败，<span class="kw">96–100</span> 是大成功；大失败必定失败，大成功必定成功。</li>' +
+        '<li>属性：体力用于硬撑，脑洞用于学习和游戏，社交用于沟通，胆量用于面对怪谈和说出真心话。</li>' +
+        '<li>背包里的道具会为特定属性提供额外加成；骰点记录会保存在右侧。</li>' +
+      '</ul>' +
+      '<h4>两条关键数值</h4>' +
+      '<ul>' +
+        '<li><span class="kw">学力</span>：达到 ' + LIMITS.passStudy + ' 才能通过期末考；真结局需要 ' + LIMITS.trueStudy + '。</li>' +
+        '<li><span class="kw">快乐值</span>：真结局需要 ' + LIMITS.trueHappy + '。只顾学或只顾玩都不行。</li>' +
+        '<li>九条凛、叶月桃的好感决定单人结局；饮水机的好感会解锁一个离谱的彩蛋。</li>' +
+        '<li>真结局还需要“三人羁绊”和两边的心意。最后一个选择里，锁住的选项会告诉你还差什么。</li>' +
+      '</ul>' +
+      '<h4>其他</h4>' +
+      '<ul>' +
+        '<li>进度会自动保存在本机；刷新页面会接着上次的场景继续。</li>' +
+        '<li>共 7 个图鉴条目：普通、两条单人线、真结局、坏结局、饮水机彩蛋，以及“五楼”支线后日谈。</li>' +
+        '<li>周三晚上可以去调查电梯里的“5”楼，也可以不去。它不影响主线，只影响解锁的支线和后日谈。</li>' +
+      '</ul>' +
+    '</div>';
+    openModal('玩法说明', html);
+  }
+
+  function showEndings() {
+    const html = '<div class="ending-grid">' +
+      ENDING_ORDER.map((key) => {
+        const ending = ENDINGS[key] || { name: key, kicker: '结局', icon: '✨', hint: '', desc: '' };
+        const unlocked = unlockedEndings.has(key);
+        return '<div class="ending-item ' + (unlocked ? 'unlocked' : 'locked') + '">' +
+          '<div class="ending-item-top">' +
+            '<span class="ending-item-icon" aria-hidden="true">' + (unlocked ? esc(ending.icon) : '🔒') + '</span>' +
+            '<span>' + (unlocked ? esc(ending.name) : '？？？') + '</span>' +
+          '</div>' +
+          '<div class="ending-item-kicker">' + esc(ending.kicker) + '</div>' +
+          '<div class="ending-item-desc">' + esc(unlocked ? ending.desc : ending.hint) + '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>' +
+    '<p style="margin-top:16px;color:#756c5e;font-size:12.5px;">解锁的结局会一直保留。去试试不同的时间分配和选择吧。</p>';
+    openModal('结局收集 ' + unlockedEndings.size + '/' + ENDING_ORDER.length, html);
+  }
+
+  function showEpilogue() {
+    if (!state || state.flags.indexOf('five_floor_done') === -1) {
+      openModal('五楼休馆日', '<p>你还没有完成周三晚的“五楼”支线。</p>');
+      return;
+    }
+    const content = '<div class="epilogue-text">' +
+      SIDE_EPILOGUE.text.map((p) => '<p>' + esc(p) + '</p>').join('') +
+    '</div>' +
+    '<p style="margin-top:16px;color:#756c5e;font-size:12.5px;">——支线后日谈 · 五楼休馆日</p>';
+    openModal('五楼休馆日', content);
+  }
+
+  function showRestartConfirm() {
+    openModal('重新开始', '<p>确定要重新开始吗？当前这一局的期末周进度会清空，已经收集的结局会保留。</p>' +
+      '<div class="modal-actions">' +
+        '<button class="btn-secondary" type="button" id="cancelRestart">取消</button>' +
+        '<button class="btn-primary" type="button" id="confirmRestart">重新开始</button>' +
+      '</div>');
+    const cancelBtn = document.getElementById('cancelRestart');
+    const confirmBtn = document.getElementById('confirmRestart');
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', () => {
+        closeModal();
+        startNewGame();
+      });
+    }
+  }
+
+  // ============================================================
+  // 事件
+  // ============================================================
+
+  function handleEndingAction(action) {
+    if (action === 'restart') {
+      closeModal();
+      startNewGame();
+    } else if (action === 'endings') {
+      showEndings();
+    } else if (action === 'epilogue') {
+      showEpilogue();
+    }
+  }
+
+  function syncAllocUI() {
+    if (!stage || !stage.querySelector) return;
+    const scene = STORY.scenes[state.sceneId];
+    if (!scene || !scene.alloc) return;
+    const slots = scene.alloc.slots || 2;
+
+    const cards = stage.querySelectorAll('.alloc-card');
+    Array.prototype.forEach.call(cards, (card) => {
+      const id = card.getAttribute('data-opt');
+      const selected = allocSelected.indexOf(id) !== -1;
+      card.classList.toggle('selected', selected);
+      card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+
+    const counter = stage.querySelector('.alloc-counter');
+    if (counter) counter.textContent = '已选 ' + allocSelected.length + ' / ' + slots;
+
+    const confirmBtn = stage.querySelector('[data-role="alloc-confirm"]');
+    if (confirmBtn) confirmBtn.disabled = allocSelected.length !== slots;
+  }
+
+  function onStageClick(event) {
+    const origin = event && event.target;
+    if (!origin || typeof origin.closest !== 'function') return;
+
+    const actionEl = origin.closest('[data-action]');
+    if (actionEl) {
+      handleEndingAction(actionEl.getAttribute('data-action'));
+      return;
+    }
+
+    const el = origin.closest('[data-role]');
+    if (!el) return;
+    const role = el.getAttribute('data-role');
+
+    if (role === 'choice') {
+      const scene = STORY.scenes[state.sceneId];
+      if (!scene || !scene.choices) return;
+      const index = Number(el.getAttribute('data-choice-index'));
+      const choice = scene.choices[index];
+      if (!choice) return;
+      if (!meetsRequirements(choice.requires, state)) return;
+      handleChoice(choice);
+    } else if (role === 'alloc') {
+      const scene = STORY.scenes[state.sceneId];
+      if (!scene || !scene.alloc) return;
+      const optionId = el.getAttribute('data-opt');
+      const slots = scene.alloc.slots || 2;
+      const existing = allocSelected.indexOf(optionId);
+      if (existing !== -1) {
+        allocSelected.splice(existing, 1);
+      } else if (allocSelected.length < slots) {
+        allocSelected.push(optionId);
+      }
+      syncAllocUI();
+    } else if (role === 'alloc-confirm') {
+      const scene = STORY.scenes[state.sceneId];
+      if (scene && scene.alloc) confirmAllocation(scene, allocSelected.slice());
+    }
+  }
+
+  // ============================================================
+  // 开始 / 读取
+  // ============================================================
+
+  function startNewGame() {
+    state = freshState();
+    allocSelected = [];
+    navigate(STORY.start, { applyEnter: true });
+  }
+
+  function initGame() {
+    loadEndings();
+    updateEndingCount();
+
+    if (stage) stage.addEventListener('click', onStageClick);
+    if (sidebarContent) {
+      sidebarContent.addEventListener('click', (event) => {
+        const origin = event && event.target;
+        if (!origin || typeof origin.closest !== 'function') return;
+        if (origin.closest('[data-action="epilogue"]')) showEpilogue();
+      });
+    }
+    if (btnHowto) btnHowto.addEventListener('click', showHowto);
+    if (btnEndings) btnEndings.addEventListener('click', showEndings);
+    if (btnRestart) btnRestart.addEventListener('click', showRestartConfirm);
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+    }
+    if (document && typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+      });
+    }
+
+    // 调试接口：供自动化测试和排查问题使用，不影响正常游玩
+    window.LIB_DEBUG = {
+      getState: () => state,
+      getSceneId: () => state && state.sceneId,
+      getScene: () => state && STORY.scenes[state.sceneId],
+      getSceneData: (id) => STORY.scenes[id],
+      getChoices: () => {
+        const scene = STORY.scenes[state.sceneId];
+        if (!scene || !scene.choices) return [];
+        const out = [];
+        scene.choices.forEach((choice, index) => {
+          const ok = meetsRequirements(choice.requires, state);
+          out.push({
+            index,
+            text: choice.text,
+            locked: !ok,
+            hints: unmetRequirements(choice.requires, state),
+            hasCheck: !!choice.check,
+          });
+        });
+        return out;
+      },
+      choose: (index) => {
+        const scene = STORY.scenes[state.sceneId];
+        if (!scene || !scene.choices) throw new Error('当前场景没有选项');
+        const choice = scene.choices[index];
+        if (!choice) throw new Error('选项不存在：' + index);
+        if (!meetsRequirements(choice.requires, state)) throw new Error('选项未解锁：' + choice.text);
+        handleChoice(choice);
+      },
+      chooseText: (prefix) => {
+        const scene = STORY.scenes[state.sceneId];
+        if (!scene || !scene.choices) throw new Error('当前场景没有选项');
+        const index = scene.choices.findIndex((choice) =>
+          choice.text.indexOf(prefix) === 0 && meetsRequirements(choice.requires, state)
+        );
+        if (index === -1) throw new Error('找不到可选行动：' + prefix);
+        handleChoice(scene.choices[index]);
+      },
+      allocate: (optionIds) => {
+        const scene = STORY.scenes[state.sceneId];
+        if (!scene || !scene.alloc) throw new Error('当前场景不是时间分配');
+        const ok = confirmAllocation(scene, optionIds || []);
+        if (!ok) throw new Error('时间分配无效');
+      },
+      restart: () => startNewGame(),
+      endings: () => Array.from(unlockedEndings),
+      data: { STORY, LIMITS, ITEMS, ENDINGS, START_STATE, SIDE_EPILOGUE },
+    };
+
+    const saved = loadSavedState();
+    if (saved) {
+      state = saved;
+      allocSelected = [];
+      if (state.flags.indexOf('five_floor_done') !== -1) unlockEnding('side_epilogue');
+      const scene = STORY.scenes[state.sceneId];
+      if (scene && scene.ending) unlockEnding(scene.ending);
+      renderScene();
+      renderSidebar();
+    } else {
+      startNewGame();
+    }
+  }
+
+  initGame();
+})();
+
+</script>
+</body>
+</html>
